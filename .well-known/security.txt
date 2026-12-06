@@ -1,0 +1,5 @@
+Contact: https://ducnhat113.github.io/trang-ca-nhan/#gui-loi-nhan
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: vi, en
+Policy: https://github.com/ducnhat113/trang-ca-nhan/blob/main/SECURITY.md
+Canonical: https://ducnhat113.github.io/trang-ca-nhan/.well-known/security.txt
