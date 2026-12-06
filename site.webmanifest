@@ -1,6 +1,7 @@
 {
   "name": "Nguyễn Đức Nhật — Định hướng Công an Công nghệ thông tin",
   "short_name": "Đức Nhật",
+  "scope": "/trang-ca-nhan/",
   "start_url": "/trang-ca-nhan/",
   "display": "standalone",
   "background_color": "#050811",
