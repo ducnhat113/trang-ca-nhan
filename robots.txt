@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ducnhat113.github.io/trang-ca-nhan/sitemap.xml

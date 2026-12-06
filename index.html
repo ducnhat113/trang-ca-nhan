@@ -1,0 +1,4717 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta name="google-site-verification" content="ml34TxPW4FesTo4wfQCWypIiKg4766vmFpL-GZ0YDiY" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyễn Đức Nhật — Định hướng Công an Công nghệ thông tin</title>
+  <meta name="description" content="Trang cá nhân của Nguyễn Đức Nhật, học sinh lớp 7 Trường TH&THCS Phúc Đồng. Liên tục Xuất sắc từ lớp 1 tới lớp 7, chứng nhận VioEdu và định hướng Công an Công nghệ thông tin.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+  <style>
+    :root {
+      --bg: #eef3f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0b1220;
+      --muted: #475569;
+      --primary: #0284c7;
+      --secondary: #2563eb;
+      --emerald: #059669;
+      --accent-bg: rgba(2, 132, 199, 0.1);
+      --border: #dbe4f0;
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --shadow: 0 18px 40px -16px rgba(11, 18, 32, 0.14);
+      --glow-color: rgba(2, 132, 199, 0.16);
+      --grid-line: rgba(2, 132, 199, 0.06);
+    }
+
+    body.dark-mode {
+      --bg: #050811;
+      --surface: #0b1120;
+      --surface-alt: #111a2e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --secondary: #60a5fa;
+      --emerald: #34d399;
+      --accent-bg: rgba(56, 189, 248, 0.14);
+      --border: #1e293b;
+      --nav-bg: rgba(11, 17, 32, 0.88);
+      --shadow: 0 22px 52px -16px rgba(0, 0, 0, 0.8);
+      --glow-color: rgba(56, 189, 248, 0.22);
+      --grid-line: rgba(56, 189, 248, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      width: 100%;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.12), transparent 40%);
+      background-size: 36px 36px, 36px 36px, auto, auto;
+      background-attachment: fixed;
+    }
+
+    body.fx-off .radar-ring,
+    body.fx-off .radar-ring-outer,
+    body.fx-off .avatar-scan,
+    body.fx-off .shield-svg,
+    body.fx-off #cyber-canvas,
+    body.fx-off .meteor-field,
+    body.fx-off .anim-float,
+    body.fx-off .anim-pulse-svg,
+    body.fx-off .anim-sweep,
+    body.fx-off .hud-sweep-line {
+      display: none !important;
+      animation: none !important;
+    }
+
+    body.fx-off .unfold-box,
+    body.fx-off .stagger-timeline .timeline-item {
+      opacity: 1 !important;
+      clip-path: none !important;
+      transform: none !important;
+      transition-delay: 0s !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .radar-ring, .radar-ring-outer, .avatar-scan, .shield-svg,
+      #cyber-canvas, .meteor-field, .pulse-dot, .hero-title,
+      .anim-float, .anim-pulse-svg, .anim-sweep, .hud-sweep-line {
+        display: none !important;
+        animation: none !important;
+      }
+      .reveal, .unfold-box, .stagger-timeline .timeline-item, .scroll-zoom {
+        opacity: 1 !important;
+        clip-path: none !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Sao băng phủ kín toàn nền sau */
+    .meteor-field {
+      position: fixed;
+      inset: -12% -10%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .meteor {
+      position: absolute;
+      width: var(--len, 165px);
+      height: var(--thick, 2.5px);
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.96), rgba(56, 189, 248, 0.78), rgba(52, 211, 153, 0.36), transparent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+      opacity: 0;
+      transform: rotate(var(--angle, -32deg)) translate3d(0, 0, 0);
+      will-change: transform, opacity;
+      animation: shootingStar var(--dur, 4.5s) linear var(--delay, 0s) infinite;
+    }
+    .meteor::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: -2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 14px #38bdf8, 0 0 24px #34d399;
+    }
+    body:not(.dark-mode) .meteor {
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.95), rgba(37, 99, 235, 0.65), rgba(5, 150, 105, 0.35), transparent);
+      box-shadow: 0 0 10px rgba(2, 132, 199, 0.55);
+    }
+    @keyframes shootingStar {
+      0% { opacity: 0; transform: rotate(var(--angle, -32deg)) translate3d(0, 0, 0); }
+      8% { opacity: 0.95; }
+      74% { opacity: 0.85; }
+      100% { opacity: 0; transform: rotate(var(--angle, -32deg)) translate3d(-620px, 380px, 0); }
+    }
+
+    /* Thanh tiến trình đọc trang */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3.5px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #10b981);
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+
+    .click-ripple {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #38bdf8;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.5);
+      animation: rippleWave 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 9997;
+    }
+    @keyframes rippleWave {
+      to { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+    }
+
+    /* Thanh điều hướng HUD */
+    .navbar-wrapper {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      padding: 0 12px;
+      width: 100%;
+    }
+    .navbar {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.15);
+    }
+    .nav-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      text-decoration: none;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 5px 9px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      background: var(--accent-bg);
+    }
+    .pill-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .pill-btn:hover {
+      transform: scale(1.04);
+      border-color: var(--primary);
+    }
+    .pill-btn.auto-active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald);
+    }
+
+    @media (max-width: 680px) {
+      .navbar-wrapper { top: 8px; padding: 0 8px; }
+      .navbar {
+        padding: 8px 12px;
+        border-radius: 14px;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .nav-brand { font-size: 0.84rem; }
+      .nav-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 4px;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a {
+        font-size: 0.78rem;
+        padding: 5px 7px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .pill-btn {
+        padding: 5px 9px;
+        font-size: 0.72rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1004px;
+      margin: 0 auto;
+      padding: 32px 18px 72px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-zoom {
+      transform: scale(var(--zoom, 1));
+      box-shadow: var(--shadow), 0 0 var(--zoom-glow, 0px) rgba(56, 189, 248, var(--zoom-glow-alpha, 0));
+      will-change: transform, box-shadow;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    /* Áp dụng phóng to/thu nhỏ mượt mà cho mọi mục từ CORE-00 đến hết trang */
+    main > section.hero-card,
+    main > section.section-card,
+    main > section.section-card.reveal.active {
+      transform: scale(var(--zoom, 1));
+      transform-origin: center center;
+      box-shadow: var(--shadow), 0 0 var(--zoom-glow, 0px) rgba(56, 189, 248, var(--zoom-glow-alpha, 0));
+      will-change: transform, box-shadow;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Khung HUD cho toàn bộ các khối trang */
+    .hud-frame {
+      position: relative;
+    }
+    .hud-frame::before,
+    .hud-frame::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--primary);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.75;
+    }
+    .hud-frame::before {
+      top: 10px;
+      left: 10px;
+      border-width: 2px 0 0 2px;
+      border-top-left-radius: 6px;
+    }
+    .hud-frame::after {
+      bottom: 10px;
+      right: 10px;
+      border-width: 0 2px 2px 0;
+      border-bottom-right-radius: 6px;
+    }
+    .hud-tag {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--accent-bg);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 2px 8px;
+      border-radius: 6px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .hud-sweep-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), rgba(52, 211, 153, 0.45), transparent);
+      animation: hudScan 5.5s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @keyframes hudScan {
+      0% { top: 4%; opacity: 0; }
+      12% { opacity: 0.7; }
+      88% { opacity: 0.7; }
+      100% { top: 96%; opacity: 0; }
+    }
+
+    .unfold-box {
+      opacity: 0;
+      clip-path: inset(12% 6% 12% 6% round 20px);
+      transform: scale(0.95) translateY(16px);
+      transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.65s ease,
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+    .reveal.active .unfold-box {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0% round 16px);
+      transform: scale(1) translateY(0);
+    }
+    .reveal.active .unfold-box:nth-child(1) { transition-delay: 0.08s; }
+    .reveal.active .unfold-box:nth-child(2) { transition-delay: 0.20s; }
+    .reveal.active .unfold-box:nth-child(3) { transition-delay: 0.32s; }
+
+    .anim-banner {
+      position: relative;
+      height: 112px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: linear-gradient(125deg, #061024 0%, #0e2547 52%, #062826 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .anim-sweep {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(56, 189, 248, 0.22) 50%, transparent 80%);
+      transform: translateX(-120%);
+      animation: sweepLight 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sweepLight {
+      0% { transform: translateX(-120%); }
+      55%, 100% { transform: translateX(130%); }
+    }
+    .anim-float { animation: floatArt 3.6s ease-in-out infinite; }
+    @keyframes floatArt {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
+    }
+    .anim-pulse-svg { animation: pulseArt 2.8s ease-in-out infinite; }
+    @keyframes pulseArt {
+      0%, 100% { transform: scale(0.97); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    /* Khung hiển thị chứng nhận VioEdu */
+    .cert-photo-frame {
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--surface);
+      position: relative;
+      padding: 10px;
+    }
+    .cert-photo-caption {
+      margin-top: 8px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .vioedu-cert-sheet {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #0f172a;
+      border: 2px solid #0284c7;
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: inset 0 0 0 2px #e0f2fe;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .vioedu-cert-sheet.emerald-border {
+      border-color: #059669;
+      box-shadow: inset 0 0 0 2px #d1fae5;
+    }
+    .vioedu-cert-header {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #0284c7;
+      margin-bottom: 4px;
+    }
+    .vioedu-cert-sheet.emerald-border .vioedu-cert-header {
+      color: #059669;
+    }
+    .vioedu-cert-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .vioedu-cert-student {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin: 4px 0;
+    }
+    .vioedu-cert-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 8px;
+      text-align: left;
+      background: #f1f5f9;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      color: #334155;
+      margin-top: 6px;
+    }
+    .vioedu-cert-badge {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #047857;
+      border: 1px solid #86efac;
+    }
+    .real-photo-slot {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .real-photo-preview {
+      width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      display: none;
+    }
+    .real-photo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .upload-photo-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .upload-photo-label:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .cert-photo-frame img.cert-real-img,
+    .cert-photo-frame img.real-photo-preview {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #0f172a;
+      transition: transform 0.3s ease;
+    }
+    .bento-box:hover .cert-photo-frame img { transform: scale(1.03); }
+    .cert-photo-caption {
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-card {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.24), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.18), transparent 45%),
+        linear-gradient(135deg, #040812 0%, #0b162c 52%, #081224 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 46px 40px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 28px 60px -18px rgba(4, 8, 18, 0.78);
+    }
+
+    #cyber-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.48;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    @media (min-width: 720px) {
+      .hero-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .cyber-badge-card {
+      flex-shrink: 0;
+      width: 142px;
+      height: 142px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.25), rgba(11, 17, 32, 0.92));
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(56, 189, 248, 0.16);
+    }
+    .cyber-badge-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+    .radar-ring {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1px dashed rgba(52, 211, 153, 0.5);
+      animation: spinSlow 14s linear infinite;
+    }
+    .radar-ring-outer {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px dotted rgba(56, 189, 248, 0.42);
+      animation: spinReverse 20s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .shield-svg {
+      width: 74px;
+      height: 74px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.65));
+      animation: floatShield 3.4s ease-in-out infinite;
+    }
+    @keyframes floatShield {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .avatar-scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #34d399, transparent);
+      animation: scanLine 2.8s linear infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+    @keyframes scanLine {
+      0% { top: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    .badge-tech {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+      -webkit-user-select: none;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34d399;
+      animation: pulseRing 1.8s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .hero-title {
+      font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.8rem, 6.6vw, 4.35rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.24;
+      padding: 4px 0 8px;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 48%, #34d399 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 6s ease infinite;
+      cursor: default;
+    }
+    @keyframes gradientFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .typing-wrapper {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.88rem, 2.3vw, 1.05rem);
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 16px;
+      min-height: 28px;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      background-color: #38bdf8;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+
+    .mini-terminal {
+      background: rgba(2, 6, 23, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      max-width: 760px;
+      font-family: 'JetBrains Mono', monospace;
+      box-shadow: inset 0 0 20px rgba(2, 6, 23, 0.65);
+    }
+    .term-cmds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cmd-chip {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cmd-chip:hover, .cmd-chip.active {
+      background: #0ea5e9;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    .term-output {
+      font-size: 0.84rem;
+      color: #34d399;
+      line-height: 1.5;
+      min-height: 22px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    @media (min-width: 720px) {
+      .stats-bar { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .stat-item:hover {
+      transform: translateY(-3px);
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .stat-num {
+      font-family: 'Barlow Condensed', 'JetBrains Mono', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #38bdf8;
+      display: block;
+    }
+    .stat-label { font-size: 0.82rem; color: #cbd5e1; }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 38px 34px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--accent-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.8rem, 4.2vw, 2.4rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 1.22;
+      padding-bottom: 3px;
+      margin-bottom: 10px;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 1.01rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .btn-glow {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.55);
+    }
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -4px rgba(14, 165, 233, 0.7);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .btn-glass:hover {
+      background: rgba(56, 189, 248, 0.18);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .grid-2, .grid-3, .social-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .social-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .social-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .bento-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .bento-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow-color), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .bento-box:hover::before { opacity: 1; }
+    .bento-box:hover {
+      border-color: var(--primary);
+      box-shadow: 0 16px 34px -12px rgba(2, 132, 199, 0.24);
+    }
+    .bento-box h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .bento-box p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .mini-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .group-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+    .skill-tag:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-left: 3px solid var(--primary);
+      padding-left: 18px;
+      margin-left: 4px;
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .timeline-item:hover {
+      transform: translateX(4px);
+      border-color: var(--primary);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+    }
+    .timeline-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .dream-spotlight {
+      border-color: rgba(16, 185, 129, 0.58);
+      box-shadow: 0 0 28px -6px rgba(16, 185, 129, 0.32);
+    }
+
+    .stagger-timeline .timeline-item {
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.25s ease;
+    }
+    .reveal.active .stagger-timeline .timeline-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .reveal.active .stagger-timeline .timeline-item:nth-child(1) { transition-delay: 0.08s; }
+    .reveal.active .stagger-timeline .timeline-item:nth-child(2) { transition-delay: 0.20s; }
+    .reveal.active .stagger-timeline .timeline-item:nth-child(3) { transition-delay: 0.32s; }
+    .reveal.active .stagger-timeline .timeline-item:nth-child(4) { transition-delay: 0.44s; }
+    .reveal.active .stagger-timeline .timeline-item:nth-child(5) { transition-delay: 0.56s; }
+    .reveal.active .stagger-timeline .timeline-item:nth-child(6) { transition-delay: 0.68s; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .faq-item.open { border-color: var(--primary); }
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 20px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .faq-icon {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--primary);
+      font-size: 1.1rem;
+      transition: transform 0.25s ease;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, padding 0.32s ease;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .faq-item.open .faq-body {
+      max-height: 220px;
+      padding: 0 20px 18px;
+    }
+
+    .social-item {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .social-item:hover {
+      background: var(--accent-bg);
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+    .social-item h3 {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .social-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    #form-status {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--emerald);
+      display: none;
+    }
+
+    #back-to-top {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(15px);
+      transition: all 0.3s ease;
+      z-index: 99;
+    }
+    #back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #back-to-top:hover { transform: translateY(-3px) scale(1.06); }
+
+    .footer-box { text-align: center; }
+    .footer-box .btn-group { justify-content: center; }
+    .copyright {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .copyright strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero-card { padding: 30px 18px; border-radius: 20px; }
+      .section-card { padding: 24px 16px; border-radius: 18px; }
+    }
+
+    /* Lightbox xem phóng to giấy khen */
+    .cert-photo-frame {
+      cursor: zoom-in;
+    }
+    .cert-zoom-hint {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(11, 17, 32, 0.78);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .cert-photo-frame:hover .cert-zoom-hint {
+      background: var(--primary);
+      color: #ffffff;
+      transform: scale(1.04);
+    }
+    .cert-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .cert-lightbox.open {
+      display: flex;
+      animation: lbFadeIn 0.2s ease;
+    }
+    @keyframes lbFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .cert-lightbox-inner {
+      position: relative;
+      max-width: min(960px, 95vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .cert-lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      background: #ffffff;
+    }
+    .cert-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .cert-lb-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .cert-lb-btn {
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cert-lb-btn:hover {
+      background: #0284c7;
+      border-color: #38bdf8;
+    }
+
+    /* === BỘ HIỆU ỨNG NÂNG CAO (CYBER HUD FX) === */
+    #cursor-aura {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(16, 185, 129, 0.08) 38%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    body:not(.dark-mode) #cursor-aura {
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.12) 0%, rgba(16, 185, 129, 0.06) 40%, transparent 70%);
+    }
+    body.fx-off #cursor-aura { display: none !important; }
+
+    /* Ánh sáng quét ngang nút chính */
+    .btn-glow::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: rotate(22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .btn-glow:hover::after {
+      left: 130%;
+    }
+
+    /* Chấm trạng thái sống động trên thẻ HUD */
+    .hud-tag::before {
+      content: "● ";
+      color: var(--emerald);
+      animation: hudBlink 1.6s ease-in-out infinite;
+    }
+    @keyframes hudBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    body.fx-off .hud-tag::before { animation: none; }
+
+    /* Viền sáng nhịp thở cho Hero & Mục tiêu tương lai */
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: 0 28px 60px -18px rgba(4, 8, 18, 0.78), 0 0 0 0 rgba(56, 189, 248, 0.25); }
+      50% { box-shadow: 0 28px 60px -18px rgba(4, 8, 18, 0.78), 0 0 28px 2px rgba(56, 189, 248, 0.28); }
+    }
+    .hero-card {
+      animation: borderPulse 4.5s ease-in-out infinite;
+    }
+    body.fx-off .hero-card { animation: none; }
+
+    /* Nảy lò xo cho skill-tag & social-item */
+    .skill-tag:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 8px 18px -6px rgba(56, 189, 248, 0.35);
+    }
+    .social-item:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 14px 28px -10px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Hạt cyber bay lên nhẹ nhàng ở nền */
+    .cyber-dust {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .dust-dot {
+      position: absolute;
+      bottom: -16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #7dd3fc, #34d399);
+      opacity: 0;
+      animation: floatDust var(--dur, 10s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes floatDust {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+    }
+    body.fx-off .cyber-dust { display: none !important; }
+
+    /* === BỘ HIỆU ỨNG TỐI ĐA (CYBER OVERDRIVE FX) === */
+    /* 1. Vệt sáng theo chuột */
+    .mouse-spark {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9996;
+      background: radial-gradient(circle, #ffffff, #38bdf8);
+      box-shadow: 0 0 8px #38bdf8, 0 0 14px #34d399;
+      animation: sparkFade 0.55s ease-out forwards;
+    }
+    @keyframes sparkFade {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) translateY(10px) scale(0.1); opacity: 0; }
+    }
+
+    /* 2. Tia năng lượng chạy dọc Timeline */
+    .timeline {
+      position: relative;
+    }
+    .timeline::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 0;
+      width: 3px;
+      height: 64px;
+      background: linear-gradient(180deg, transparent, #34d399, #38bdf8, transparent);
+      box-shadow: 0 0 12px #38bdf8;
+      animation: timelineBeam 3.6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes timelineBeam {
+      0% { top: 0%; opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { top: calc(100% - 64px); opacity: 0; }
+    }
+    body.fx-off .timeline::after { display: none !important; }
+
+    /* 3. Ánh ba chiều Hologram cho thẻ Mục tiêu tương lai */
+    .dream-spotlight {
+      position: relative;
+      overflow: hidden;
+    }
+    .dream-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 35%, rgba(56, 189, 248, 0.14) 48%, rgba(52, 211, 153, 0.16) 52%, transparent 65%);
+      transform: translateX(-60%) rotate(8deg);
+      animation: holoSweep 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes holoSweep {
+      0%, 100% { transform: translateX(-60%) rotate(8deg); }
+      50% { transform: translateX(60%) rotate(8deg); }
+    }
+    body.fx-off .dream-spotlight::after { display: none !important; }
+
+    /* 4. Khung HUD rực sáng khi mục đang ở giữa màn hình */
+    .hud-frame.in-focus::before,
+    .hud-frame.in-focus::after {
+      opacity: 1;
+      width: 24px;
+      height: 24px;
+      border-color: var(--emerald);
+      filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.7));
+      transition: all 0.25s ease;
+    }
+
+    /* 5. Nhấp nháy Glitch nhẹ cho tiêu đề Hero khi rê chuột */
+    .hero-title:hover {
+      animation: gradientFlow 6s ease infinite, cyberGlitch 0.35s steps(2, end);
+    }
+    @keyframes cyberGlitch {
+      0% { text-shadow: 2px 0 #38bdf8, -2px 0 #34d399; }
+      33% { text-shadow: -2px 1px #38bdf8, 2px -1px #10b981; }
+      66% { text-shadow: 2px -1px #34d399, -2px 1px #38bdf8; }
+      100% { text-shadow: none; }
+    }
+
+    /* 6. Màn quét khởi động siêu nhanh (không chặn bấm) */
+    #cyber-boot-sweep {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 10001;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      animation: bootFadeOut 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .boot-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      background: rgba(2, 6, 23, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+    }
+    @keyframes bootFadeOut {
+      0% { opacity: 1; transform: translateY(0); }
+      70% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-18px); visibility: hidden; }
+    }
+    body.fx-off #cyber-boot-sweep { display: none !important; }
+
+    /* === BỘ HIỆU ỨNG HOÀN THIỆN CUỐI (MATRIX RAIN + HOLO GLARE + HUD TELEMETRY) === */
+    #matrix-rain-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.16;
+    }
+    body:not(.dark-mode) #matrix-rain-bg {
+      opacity: 0.09;
+    }
+    body.fx-off #matrix-rain-bg { display: none !important; }
+
+    /* Ánh phản chiếu kim loại theo chuột trên bento-box */
+    .bento-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.16), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .bento-box:hover::after {
+      opacity: 1;
+    }
+
+    /* Emoji nảy xoay nhẹ khi rê vào thẻ */
+    .bento-box:hover .anim-banner span {
+      transform: scale(1.22) rotate(-6deg);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+
+
+    /* === BỘ HIỆU ỨNG CỰC QUANG & PARALLAX TOÀN DIỆN === */
+    .aurora-bg {
+      position: fixed;
+      inset: -15%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      filter: blur(65px);
+      opacity: 0.42;
+    }
+    body:not(.dark-mode) .aurora-bg {
+      opacity: 0.28;
+    }
+    .aurora-blob {
+      position: absolute;
+      width: 46vw;
+      height: 46vw;
+      max-width: 560px;
+      max-height: 560px;
+      border-radius: 50%;
+      animation: auroraDrift 16s ease-in-out infinite alternate;
+    }
+    .aurora-blob.b1 {
+      top: -8%;
+      left: -6%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 70%);
+    }
+    .aurora-blob.b2 {
+      bottom: -10%;
+      right: -6%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.5), transparent 70%);
+      animation-delay: -6s;
+    }
+    .aurora-blob.b3 {
+      top: 38%;
+      left: 32%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.35), transparent 70%);
+      animation-delay: -11s;
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(6vw, -4vh) scale(1.12); }
+      100% { transform: translate(-4vw, 6vh) scale(0.95); }
+    }
+    body.fx-off .aurora-bg { display: none !important; }
+
+    /* Nút mốc Timeline phát sáng nhịp radar */
+    .timeline-item::before {
+      animation: nodeRadar 2.4s ease-in-out infinite;
+    }
+    @keyframes nodeRadar {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28); }
+      50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0.14), 0 0 14px rgba(56, 189, 248, 0.65); }
+    }
+    body.fx-off .timeline-item::before { animation: none; }
+
+    /* Hiệu ứng mở FAQ phát sáng viền trái */
+    .faq-item.open {
+      border-color: var(--primary);
+      box-shadow: 0 10px 26px -12px rgba(56, 189, 248, 0.35), inset 4px 0 0 var(--emerald);
+    }
+
+    /* Thanh Navbar phát sáng nhẹ khi rê chuột */
+    .navbar:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 14px 36px -10px rgba(2, 132, 199, 0.28);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* === HIỆU ỨNG BỔ SUNG: SÓNG CHUYỂN THEME & THANH CUỘN CHẢY MÀU === */
+
+    /* Thanh tiến trình cuộn chảy màu liên tục */
+    #scroll-progress {
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #34d399, #38bdf8, #2563eb);
+      background-size: 200% 100%;
+      animation: progressFlow 3s linear infinite;
+    }
+    @keyframes progressFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    body.fx-off #scroll-progress { animation: none; }
+
+    /* Khiên bảo mật Hero phóng nhẹ & tăng sáng khi rê chuột */
+    .cyber-badge-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+    .cyber-badge-card:hover {
+      transform: scale(1.07) rotate(2deg);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65), 0 0 28px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Nhãn eyebrow phát sáng khi mục đang ở giữa màn hình */
+    .hud-frame.in-focus .eyebrow {
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+      transition: box-shadow 0.3s ease;
+    }
+
+    /* Sóng lan khi đổi Sáng/Tối */
+    .theme-wave {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9995;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.32), transparent 70%);
+      transform: translate(-50%, -50%) scale(1);
+      animation: themeWaveExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes themeWaveExpand {
+      to { transform: translate(-50%, -50%) scale(85); opacity: 0; }
+    }
+
+    /* === ĐỘ HOÀN THIỆN STUDIO PRO (DOT RAIL + SPRING PRESS + QUICKLOOK MODAL) === */
+    /* 1. Thanh chấm điều hướng nhanh bên phải (chỉ hiện trên màn hình rộng) */
+    .side-dot-nav {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 97;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 7px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.25);
+    }
+    .side-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.45;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, opacity 0.2s ease;
+      padding: 0;
+    }
+    .side-dot:hover,
+    .side-dot.active {
+      opacity: 1;
+      background: var(--primary);
+      transform: scale(1.45);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+    }
+    .side-dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      width: max-content;
+      max-width: none;
+      transform: translateY(-50%) translateX(6px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.25);
+    }
+    .side-dot:hover::before {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+    @media (max-width: 1120px) {
+      .side-dot-nav { display: none; }
+    }
+
+    /* 2. Phản hồi nhấn nút kiểu lò xo (Tactile Spring Press) */
+    .btn:active, .pill-btn:active, .cmd-chip:active, .faq-btn:active {
+      transform: scale(0.95) !important;
+      transition: transform 0.08s ease !important;
+    }
+
+    /* 3. Hiệu ứng bật nở kiểu QuickLook khi mở giấy khen */
+    .cert-lightbox.open .cert-lightbox-inner {
+      animation: quickLookPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes quickLookPop {
+      0% { opacity: 0; transform: scale(0.86) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* === HOÀN THIỆN MƯỢT MÀ CUỐI CÙNG === */
+    /* Nội dung FAQ hiện mượt khi mở */
+    .faq-item .faq-body {
+      opacity: 0;
+      transition: max-height 0.34s ease, padding 0.34s ease, opacity 0.28s ease;
+    }
+    .faq-item.open .faq-body {
+      opacity: 1;
+    }
+
+    /* Nhãn mini-tag phát sáng khi rê vào thẻ thành tích */
+    .bento-box:hover .mini-tag {
+      background: rgba(16, 185, 129, 0.24);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    /* Ô nhập liệu phát sáng nhịp nhẹ khi đang gõ */
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), 0 0 18px rgba(56, 189, 248, 0.2);
+    }
+
+    /* === ĐỊNH DẠNG KHI IN / LƯU PDF === */
+    @media print {
+      * {
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+      }
+      .navbar-wrapper,
+      .meteor-field,
+      .aurora-bg,
+      .cyber-dust,
+      #matrix-rain-bg,
+      #cursor-aura,
+      #scroll-progress,
+      #back-to-top,
+      .side-dot-nav,
+      .hud-sweep-line,
+      .cert-zoom-hint,
+      .btn-group,
+      #gui-loi-nhan,
+      #cyber-canvas,
+      .mini-terminal {
+        display: none !important;
+      }
+      main > section.hero-card,
+      main > section.section-card,
+      main > section.section-card.reveal.active {
+        transform: none !important;
+        opacity: 1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 14px !important;
+        padding: 20px !important;
+      }
+      .hero-title {
+        -webkit-text-fill-color: #0f172a !important;
+        background: none !important;
+        color: #0f172a !important;
+      }
+      .hero-desc, .stat-label, .section-desc, .bento-box p {
+        color: #334155 !important;
+      }
+      .stat-num {
+        color: #0284c7 !important;
+      }
+      .faq-body {
+        max-height: none !important;
+        opacity: 1 !important;
+        padding: 0 20px 14px !important;
+      }
+    }
+
+    /* === KHUNG CHỨA NHIỀU DỰ ÁN GỌN GÀNG & TIMELINE MỞ RỘNG === */
+    .projects-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .proj-carousel {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 6px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) transparent;
+    }
+    .proj-carousel::-webkit-scrollbar { height: 7px; }
+    .proj-carousel::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+    }
+    .proj-card {
+      flex: 0 0 min(420px, 86vw);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .proj-nav-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .proj-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .proj-nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: scale(1.08);
+    }
+    .timeline.collapsed .timeline-item:nth-child(n+5) {
+      display: none;
+    }
+    .tl-toggle-btn {
+      margin-top: 14px;
+      background: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tl-toggle-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn, .pill-btn, .cmd-chip, .faq-btn {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* === CHỦ ĐỀ LỄ HỘI TỰ ĐỘNG (ĐỒNG BỘ SANG TRỌNG — GLASSMORPHISM) === */
+    #holiday-fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #holiday-corner-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      animation: hFadeIn 0.8s ease-out;
+    }
+    body.fx-off #holiday-fireworks,
+    body.fx-off #holiday-particles,
+    body.fx-off #holiday-corner-decor { display: none !important; }
+
+    body[class*="holiday-"] {
+      background-size: 100% 100% !important;
+      background-attachment: fixed !important;
+    }
+    body[class*="holiday-"] .meteor-field,
+    body[class*="holiday-"] .hud-sweep-line {
+      display: none !important;
+    }
+
+    @keyframes hFadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes hSway {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+    @keyframes hTwinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .h-sway { transform-origin: top center; animation: hSway 4.6s ease-in-out infinite; }
+    .h-twinkle { animation: hTwinkle 2.4s ease-in-out infinite; }
+
+    /* Thanh thông báo lễ hội kính mờ tinh tế, đồng bộ với Navbar & Hero */
+    #holiday-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px auto 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--accent-bg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      max-width: fit-content;
+      position: relative;
+      z-index: 20;
+      text-align: center;
+      animation: hFadeIn 0.5s ease-out;
+    }
+    #holiday-banner[hidden] { display: none !important; }
+    #holiday-banner .hb-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    #holiday-banner .hb-countdown {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    #holiday-banner .hb-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    .nav-holiday-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--accent-bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      vertical-align: middle;
+    }
+    .nav-holiday-badge[hidden] { display: none !important; }
+
+    /* Kính mờ & viền sáng đồng bộ toàn trang khi vào dịp lễ */
+    body[class*="holiday-"] .navbar {
+      border-color: var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    body[class*="holiday-"] .section-card {
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    body[class*="holiday-"] .cyber-badge-card {
+      border-color: var(--primary);
+      box-shadow: 0 0 28px var(--glow-color);
+    }
+
+    /* 1. Tết Nguyên Đán & Tết Dương lịch: Sơn mài đỏ thẫm - Vàng sâm panh sang trọng */
+    body.holiday-tet {
+      --bg: #170406;
+      --surface: rgba(40, 9, 13, 0.84);
+      --surface-alt: rgba(58, 13, 19, 0.9);
+      --text: #fef2f2;
+      --muted: #fca5a5;
+      --primary: #fbbf24;
+      --secondary: #ef4444;
+      --emerald: #fde047;
+      --accent-bg: rgba(251, 191, 36, 0.15);
+      --border: rgba(251, 191, 36, 0.28);
+      --nav-bg: rgba(34, 7, 10, 0.86);
+      --glow-color: rgba(251, 191, 36, 0.28);
+      background-image:
+        radial-gradient(circle at 14% 14%, rgba(251, 191, 36, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(220, 38, 38, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(185, 28, 28, 0.18), transparent 50%);
+    }
+    body.holiday-tet .hero-card {
+      background: radial-gradient(circle at 86% 18%, rgba(251, 191, 36, 0.28), transparent 45%),
+                  radial-gradient(circle at 14% 84%, rgba(220, 38, 38, 0.28), transparent 48%),
+                  linear-gradient(135deg, #240508 0%, #470a11 55%, #1f0507 100%);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    body.holiday-tet .hero-title {
+      background: linear-gradient(90deg, #ffffff 0%, #fde047 52%, #fb923c 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    /* 2. Giáng Sinh / Noel: Đêm thông xanh thẫm - Ánh đèn vàng ấm & Băng tuyết */
+    body.holiday-noel {
+      --bg: #04130d;
+      --surface: rgba(9, 32, 22, 0.84);
+      --surface-alt: rgba(15, 48, 33, 0.9);
+      --text: #f0fdf4;
+      --muted: #a7f3d0;
+      --primary: #4ade80;
+      --secondary: #f87171;
+      --emerald: #34d399;
+      --accent-bg: rgba(74, 222, 128, 0.14);
+      --border: rgba(134, 239, 172, 0.24);
+      --nav-bg: rgba(7, 26, 18, 0.86);
+      --glow-color: rgba(74, 222, 128, 0.24);
+      background-image:
+        radial-gradient(circle at 15% 16%, rgba(220, 38, 38, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 22%, rgba(34, 197, 94, 0.2), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(224, 242, 254, 0.1), transparent 48%);
+    }
+    body.holiday-noel .hero-card {
+      background: radial-gradient(circle at 86% 18%, rgba(239, 68, 68, 0.22), transparent 46%),
+                  radial-gradient(circle at 14% 84%, rgba(34, 197, 94, 0.24), transparent 46%),
+                  linear-gradient(135deg, #061c13 0%, #0d3323 55%, #1c0c11 100%);
+      border-color: rgba(134, 239, 172, 0.42);
+    }
+
+    /* 3. Halloween: Đêm tím nhung - Cam hổ phách huyền bí */
+    body.holiday-halloween {
+      --bg: #0b0512;
+      --surface: rgba(23, 12, 38, 0.84);
+      --surface-alt: rgba(34, 18, 56, 0.9);
+      --text: #faf5ff;
+      --muted: #c4b5fd;
+      --primary: #fb923c;
+      --secondary: #c084fc;
+      --emerald: #f97316;
+      --accent-bg: rgba(249, 115, 22, 0.15);
+      --border: rgba(192, 132, 252, 0.26);
+      --nav-bg: rgba(20, 10, 33, 0.86);
+      --glow-color: rgba(249, 115, 22, 0.28);
+      background-image:
+        radial-gradient(circle at 16% 18%, rgba(249, 115, 22, 0.22), transparent 42%),
+        radial-gradient(circle at 84% 78%, rgba(168, 85, 247, 0.26), transparent 46%);
+    }
+    body.holiday-halloween .hero-card {
+      background: radial-gradient(circle at 86% 18%, rgba(249, 115, 22, 0.28), transparent 46%),
+                  radial-gradient(circle at 14% 84%, rgba(168, 85, 247, 0.28), transparent 46%),
+                  linear-gradient(135deg, #0c0514 0%, #210e38 55%, #1f0e0a 100%);
+      border-color: rgba(249, 115, 22, 0.48);
+    }
+    body.holiday-halloween .hero-title {
+      background: linear-gradient(90deg, #ffffff 0%, #fb923c 55%, #c084fc 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    /* 4. Đại lễ Dân tộc (30/4, 1/5, 2/9): Đỏ cờ trang trọng - Sao vàng rực rỡ */
+    body.holiday-national {
+      --bg: #170405;
+      --surface: rgba(38, 8, 10, 0.84);
+      --surface-alt: rgba(54, 12, 15, 0.9);
+      --text: #fef2f2;
+      --muted: #fca5a5;
+      --primary: #facc15;
+      --secondary: #ef4444;
+      --emerald: #fde047;
+      --accent-bg: rgba(250, 204, 21, 0.15);
+      --border: rgba(250, 204, 21, 0.28);
+      --nav-bg: rgba(34, 7, 9, 0.86);
+      --glow-color: rgba(250, 204, 21, 0.26);
+      background-image:
+        radial-gradient(circle at 16% 18%, rgba(250, 204, 21, 0.18), transparent 40%),
+        radial-gradient(circle at 84% 82%, rgba(218, 37, 29, 0.24), transparent 44%);
+    }
+    body.holiday-national .hero-card {
+      background: radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.26), transparent 46%),
+                  radial-gradient(circle at 14% 84%, rgba(218, 37, 29, 0.3), transparent 46%),
+                  linear-gradient(135deg, #2b0608 0%, #520b0e 55%, #240507 100%);
+      border-color: rgba(250, 204, 21, 0.48);
+    }
+
+    /* 5. Valentine (14/2), 8/3, 20/10: Nhung hồng tím sang trọng */
+    body.holiday-flower {
+      --bg: #170511;
+      --surface: rgba(38, 10, 29, 0.84);
+      --surface-alt: rgba(54, 15, 41, 0.9);
+      --text: #fdf2f8;
+      --muted: #f9a8d4;
+      --primary: #f472b6;
+      --secondary: #c084fc;
+      --emerald: #fb7185;
+      --accent-bg: rgba(244, 114, 182, 0.15);
+      --border: rgba(244, 114, 182, 0.26);
+      --nav-bg: rgba(33, 8, 25, 0.86);
+      --glow-color: rgba(244, 114, 182, 0.26);
+      background-image:
+        radial-gradient(circle at 16% 18%, rgba(244, 114, 182, 0.22), transparent 42%),
+        radial-gradient(circle at 84% 82%, rgba(168, 85, 247, 0.22), transparent 44%);
+    }
+    body.holiday-flower .hero-card {
+      background: radial-gradient(circle at 86% 18%, rgba(244, 114, 182, 0.26), transparent 46%),
+                  radial-gradient(circle at 14% 84%, rgba(168, 85, 247, 0.24), transparent 46%),
+                  linear-gradient(135deg, #24071b 0%, #420f32 55%, #1d0924 100%);
+      border-color: rgba(244, 114, 182, 0.46);
+    }
+
+    /* 6. Trung Thu: Đêm xanh chàm sâu - Trăng vàng rằm */
+    body.holiday-midautumn {
+      --bg: #060d20;
+      --surface: rgba(13, 25, 56, 0.84);
+      --surface-alt: rgba(20, 37, 82, 0.9);
+      --text: #fefce8;
+      --muted: #cbd5e1;
+      --primary: #fbbf24;
+      --secondary: #f97316;
+      --emerald: #fde047;
+      --accent-bg: rgba(251, 191, 36, 0.15);
+      --border: rgba(251, 191, 36, 0.26);
+      --nav-bg: rgba(11, 22, 50, 0.86);
+      --glow-color: rgba(251, 191, 36, 0.28);
+      background-image:
+        radial-gradient(circle at 84% 16%, rgba(251, 191, 36, 0.28), transparent 40%),
+        radial-gradient(circle at 16% 84%, rgba(56, 189, 248, 0.16), transparent 44%);
+    }
+    body.holiday-midautumn .hero-card {
+      background: radial-gradient(circle at 86% 18%, rgba(251, 191, 36, 0.32), transparent 42%),
+                  radial-gradient(circle at 14% 84%, rgba(56, 189, 248, 0.16), transparent 46%),
+                  linear-gradient(135deg, #060d20 0%, #0f1e47 55%, #1a1433 100%);
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+    body.holiday-midautumn .hero-title {
+      background: linear-gradient(90deg, #ffffff 0%, #fde047 55%, #fb923c 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    #holiday-particles { display: none !important; }
+  @media(max-width:600px){.footer-box .hud-tag{position:static;display:inline-block;margin-bottom:10px}.footer-box{padding-top:26px}}.cert-photo-frame,.bento-box,.section-card{contain:layout style}</style>  </style>
+  <link rel="canonical" href="https://ducnhat113.github.io/trang-ca-nhan/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nguyễn Đức Nhật — Định hướng Công an Công nghệ thông tin">
+  <meta property="og:description" content="Trang cá nhân của Nguyễn Đức Nhật, học sinh lớp 7C Trường TH&THCS Phúc Đồng. Xuất sắc từ lớp 1 tới lớp 7, chứng nhận VioEdu và dự án Công nghệ thông tin.">
+  <meta property="og:url" content="https://ducnhat113.github.io/trang-ca-nhan/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nguyễn Đức Nhật",
+    "url": "https://ducnhat113.github.io/trang-ca-nhan/",
+    "description": "Học sinh lớp 7C Trường TH&THCS Phúc Đồng. Xuất sắc từ lớp 1 tới lớp 7, chứng nhận VioEdu, định hướng Công an Công nghệ thông tin.",
+    "affiliation": {
+      "@type": "EducationalOrganization",
+      "name": "Trường TH&THCS Phúc Đồng"
+    },
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61576630427190",
+      "https://www.tiktok.com/@nguyen_duc_nhat113",
+      "https://www.instagram.com/nguyen_duc_nhat113",
+      "https://www.youtube.com/@ducnhat508",
+      "https://github.com/ducnhat113"
+    ]
+  }
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'analytics_storage': 'denied',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+    try {
+      if (localStorage.getItem('ndn_cookie_consent') === 'granted') {
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      }
+    } catch (e) {}
+  </script>
+  <script>
+    (function () {
+      var loaded = false;
+      function loadGTM() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5X8J2TV9';
+        document.head.appendChild(s);
+      }
+      window.addEventListener('load', function () { setTimeout(loadGTM, 1500); });
+      ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
+        window.addEventListener(ev, loadGTM, { once: true, passive: true });
+      });
+    })();
+  </script>
+  <script>
+    gtag('js', new Date());
+  </script>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <meta name="application-name" content="Nguyễn Đức Nhật">
+  <link rel="shortcut icon" href="assets/favicon.png">
+  <meta property="og:site_name" content="Nguyễn Đức Nhật">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Nguyễn Đức Nhật",
+    "alternateName": "Nguyễn Đức Nhật — Công an Công nghệ thông tin",
+    "url": "https://ducnhat113.github.io/trang-ca-nhan/"
+  }
+  </script>
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#050811">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Tại sao tôi ước mơ làm Công an CNTT?", "acceptedAnswer": {"@type": "Answer", "text": "Vì tôi muốn kết hợp niềm đam mê máy tính, lập trình với tinh thần kỷ luật để bảo vệ mọi người trước các nguy cơ trên mạng."}},
+      {"@type": "Question", "name": "Toán học và Tin học liên quan gì với nhau?", "acceptedAnswer": {"@type": "Answer", "text": "Toán học giúp rèn luyện tư duy logic chặt chẽ, đó chính là nền tảng quan trọng nhất để viết ra những dòng code chuẩn xác."}},
+      {"@type": "Question", "name": "Chơi cờ và câu cá giúp gì cho tôi?", "acceptedAnswer": {"@type": "Answer", "text": "Chơi cờ rèn khả năng tính toán trước nhiều nước đi, còn đi câu cá giúp tôi giữ sự bình tĩnh và kiên nhẫn khi gặp bài toán hay lỗi code khó."}},
+      {"@type": "Question", "name": "Bí quyết giữ Xuất sắc từ lớp 1 tới lớp 7 và ôn VioEdu?", "acceptedAnswer": {"@type": "Answer", "text": "Tôi giữ thói quen học đều đặn mỗi ngày, làm bài thực hành cẩn thận, ghi chép lại các dạng toán lạ và chủ động trao đổi với thầy cô, bạn bè."}},
+      {"@type": "Question", "name": "Tôi học làm trang web này như thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Tôi tự tìm hiểu cấu trúc HTML, CSS, JavaScript và sử dụng GitHub Pages để đưa trang web của mình lên mạng miễn phí."}}
+    ]
+  }
+  </script>
+  <meta name="author" content="Nguyễn Đức Nhật">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="msapplication-TileColor" content="#050811">
+  <meta name="msapplication-config" content="browserconfig.xml">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nguyễn Đức Nhật — Định hướng Công an Công nghệ thông tin">
+  <meta name="twitter:description" content="Trang cá nhân của Nguyễn Đức Nhật, học sinh lớp 7C Trường TH&THCS Phúc Đồng.">
+  <meta name="twitter:image" content="https://ducnhat113.github.io/trang-ca-nhan/assets/avatar.webp">
+  <link rel="author" href="humans.txt">
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div id="cyber-boot-sweep" aria-hidden="true"><span class="boot-pill">🛡️ SYSTEM ONLINE · NGUYỄN ĐỨC NHẬT</span></div>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+  </div>
+  <div class="meteor-field" id="meteor-field" aria-hidden="true"></div>
+  <canvas id="matrix-rain-bg" aria-hidden="true"></canvas>
+  <div class="cyber-dust" id="cyber-dust" aria-hidden="true"></div>
+  <canvas id="holiday-fireworks" aria-hidden="true"></canvas>
+  <div id="holiday-particles" aria-hidden="true"></div>
+  <div id="holiday-corner-decor" aria-hidden="true"></div>
+  <div id="cursor-aura" aria-hidden="true"></div>
+
+  <div class="navbar-wrapper">
+    <div id="holiday-banner" hidden><span class="hb-tag" id="hb-tag"></span><span id="hb-text"></span><span class="hb-countdown" id="hb-countdown" hidden></span><button class="hb-close" id="hb-close" type="button" aria-label="Ẩn thông báo lễ">&times;</button></div>
+    <nav class="navbar" aria-label="Điều hướng chính">
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;"><a href="#" class="nav-brand scramble-text" data-value="NGUYỄN ĐỨC NHẬT">NGUYỄN ĐỨC NHẬT</a><span id="nav-holiday-badge" class="nav-holiday-badge" hidden></span></div>
+      <div class="nav-links" id="nav-links">
+        <a href="#cau-chuyen">Câu chuyện</a>
+        <a href="#ky-nang">Kỹ năng</a>
+        <a href="#so-thich">Sở thích</a>
+        <a href="#thanh-tich-timelapse">Thành tích</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+        <a href="#lien-lac">Liên hệ</a>
+        <button id="fx-toggle" class="pill-btn" type="button" title="Bật/tắt hiệu ứng động">✨ FX Bật</button>
+        <button id="theme-toggle" class="pill-btn" type="button">🌙 Tối</button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <section class="hero-card scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · CORE-00</span>
+      <div class="hud-sweep-line"></div>
+      <canvas id="cyber-canvas" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <div class="hero-top">
+          <div>
+            <span class="badge-tech"><span class="pulse-dot"></span> 🛡️ CÔNG AN CÔNG NGHỆ THÔNG TIN</span>
+            <h1 class="hero-title scramble-text" data-value="NGUYỄN ĐỨC NHẬT">NGUYỄN ĐỨC NHẬT</h1>
+            <div class="typing-wrapper">
+              <span id="typing-text"></span><span class="cursor" aria-hidden="true">&nbsp;</span>
+            </div>
+          </div>
+
+          <div class="cyber-badge-card" title="Nguyễn Đức Nhật — Định hướng An ninh mạng & Công nghệ thông tin">
+            <img id="avatar-img" width="142" height="142" fetchpriority="high" decoding="async" src="assets/avatar.webp" alt="Nguyễn Đức Nhật" style="display:block;" onerror="this.style.display='none'; document.getElementById('shield-default').style.display='flex';">
+            <div id="shield-default" style="display:none; align-items:center; justify-content:center;">
+              <div class="radar-ring-outer"></div>
+              <div class="radar-ring"></div>
+              <svg class="shield-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#10b981"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 6L52 14V30C52 43.5 43.4 55.2 32 59C20.6 55.2 12 43.5 12 30V14L32 6Z" fill="rgba(56, 189, 248, 0.16)" stroke="url(#shieldGrad)" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M25 27L20 32L25 37M39 27L44 32L39 37M34 24L30 40" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="avatar-scan"></div>
+          </div>
+        </div>
+
+        <p class="hero-desc">Tôi là Nguyễn Đức Nhật, học sinh lớp 7 tại Trường TH&amp;THCS Phúc Đồng. Tôi duy trì danh hiệu Xuất sắc từ lớp 1 tới lớp 7, yêu thích Toán học &amp; Công nghệ thông tin, có chứng nhận VioEdu và hướng tới trở thành chiến sĩ Công an Công nghệ thông tin.</p>
+
+        <div class="mini-terminal">
+          <div class="term-cmds">
+            <button type="button" class="cmd-chip active" data-cmd="muc_tieu">&gt; muc_tieu</button>
+            <button type="button" class="cmd-chip" data-cmd="thanh_tich">&gt; thanh_tich</button>
+            <button type="button" class="cmd-chip" data-cmd="vioedu">&gt; vioedu</button>
+            <button type="button" class="cmd-chip" data-cmd="so_thich">&gt; so_thich</button>
+            <button type="button" class="cmd-chip" data-cmd="lien_he">&gt; lien_he</button>
+          </div>
+          <div id="term-output" class="term-output" aria-live="polite">Đang tải...</div>
+        </div>
+
+        <div class="btn-group">
+          <a href="#thanh-tich-timelapse" class="btn btn-glow">Xem time-lapse &amp; thành tích</a>
+          <a href="#gui-loi-nhan" class="btn btn-glass">Gửi lời nhắn cho Nguyễn Đức Nhật</a>
+          <button id="print-pdf-btn" type="button" class="btn btn-glass" onclick="window.print()">🖨️ In / Lưu PDF</button>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-num count-up" data-prefix="Lớp 1 → " data-target="7" data-suffix="">Lớp 1 → 7</span>
+            <span class="stat-label">Xuất sắc liên tiếp</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">VioEdu</span>
+            <span class="stat-label">Tài năng 3 miền</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">Lớp 7</span>
+            <span class="stat-label">TH&amp;THCS Phúc Đồng</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num count-up" data-prefix="" data-target="100" data-suffix="%">100%</span>
+            <span class="stat-label">Kỷ luật &amp; Kiên trì</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cau-chuyen" class="section-card reveal scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · SEC-01</span>
+      <div class="hud-sweep-line"></div>
+      <span class="eyebrow">01 · CÂU CHUYỆN CỦA NGUYỄN ĐỨC NHẬT</span>
+      <h2>Tôi là ai</h2>
+      <p class="section-desc">Tôi là Nguyễn Đức Nhật, học sinh lớp 7 tại Trường TH&amp;THCS Phúc Đồng. Tôi thích tư duy logic của Toán học và luôn tò mò về cách thế giới công nghệ vận hành.</p>
+      <div class="grid-3">
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <div class="anim-banner">
+            <div class="anim-sweep"></div>
+            <svg class="anim-float" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="22" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 5"/>
+              <path d="M22 42L42 22M42 22H28M42 22V36" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Hành trình học tập</h3>
+          <p>Liên tục đạt Xuất sắc từ lớp 1 tới lớp 7, tích cực tham gia đấu trường VioEdu và tự học lập trình web.</p>
+        </div>
+
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <div class="anim-banner">
+            <div class="anim-sweep"></div>
+            <svg class="anim-pulse-svg" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="12" y="16" width="40" height="32" rx="6" stroke="#38bdf8" stroke-width="2.4"/>
+              <path d="M24 28L19 32L24 36M40 28L45 32L40 36M34 25L30 39" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Điều tôi quan tâm</h3>
+          <p>Đam mê Công nghệ thông tin và Toán học, thích tự tay làm web, bên cạnh chơi cờ và đi câu cá lúc rảnh.</p>
+        </div>
+
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <div class="anim-banner">
+            <div class="anim-sweep"></div>
+            <svg class="anim-float" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 10L48 16.5V29.5C48 40.2 41.2 49.6 32 53C22.8 49.6 16 40.2 16 29.5V16.5L32 10Z" stroke="#34d399" stroke-width="2.4" fill="rgba(52,211,153,0.12)"/>
+              <path d="M25 32L30 37L40 27" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Giá trị theo đuổi</h3>
+          <p>Luôn giữ tinh thần kỷ luật, học tập chăm chỉ, trung thực và đối xử tử tế với thầy cô, bạn bè.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ky-nang" class="section-card reveal scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · SEC-02</span>
+      <div class="hud-sweep-line"></div>
+      <span class="eyebrow">02 · NĂNG LỰC &amp; KỸ NĂNG</span>
+      <h2>Hành trang tôi đang rèn luyện</h2>
+      <p class="section-desc">Kết hợp giữa kiến thức Công nghệ thông tin, tư duy Toán học và tinh thần kỷ luật để hướng tới mục tiêu tương lai.</p>
+      <div class="grid-3">
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <span class="group-title">💻 Kỹ năng Công nghệ</span>
+          <div class="tag-cloud">
+            <span class="skill-tag">HTML &amp; CSS cơ bản</span>
+            <span class="skill-tag">GitHub Pages</span>
+            <span class="skill-tag">Tư duy thuật toán</span>
+            <span class="skill-tag">Ứng dụng AI &amp; Tin học</span>
+          </div>
+        </div>
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <span class="group-title">🧠 Kỹ năng mềm &amp; Tư duy</span>
+          <div class="tag-cloud">
+            <span class="skill-tag">Giải quyết vấn đề</span>
+            <span class="skill-tag">Làm việc nhóm</span>
+            <span class="skill-tag">Giao tiếp tự tin</span>
+            <span class="skill-tag">Tư duy logic</span>
+          </div>
+        </div>
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <span class="group-title">💪 Kỷ luật &amp; Thể chất</span>
+          <div class="tag-cloud">
+            <span class="skill-tag">Bản lĩnh &amp; Cầu tiến</span>
+            <span class="skill-tag">Tính kiên nhẫn</span>
+            <span class="skill-tag">Rèn luyện sức khỏe</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="so-thich" class="section-card reveal scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · SEC-03</span>
+      <div class="hud-sweep-line"></div>
+      <span class="eyebrow">03 · GÓC SỞ THÍCH &amp; ĐAM MÊ</span>
+      <h2>Những điều làm nên con người tôi</h2>
+      <p class="section-desc">Mỗi sở thích không chỉ để giải trí mà còn giúp tôi rèn luyện những phẩm chất cần thiết cho ước mơ sau này.</p>
+      <div class="grid-3">
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <div class="anim-banner">
+            <div class="anim-sweep"></div>
+            <span class="anim-float" style="font-size: 2.3rem;">📐</span>
+          </div>
+          <h3>Toán học &amp; Lập trình</h3>
+          <p>Thích chinh phục các bài toán trên VioEdu và tự tay viết HTML/CSS/JS để tạo trang web của riêng mình.</p>
+        </div>
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <div class="anim-banner">
+            <div class="anim-sweep"></div>
+            <span class="anim-pulse-svg" style="font-size: 2.3rem;">♟️</span>
+          </div>
+          <h3>Chiến thuật trên bàn cờ</h3>
+          <p>Những ván cờ giúp rèn khả năng quan sát, tính toán nước đi và giữ sự bình tĩnh trước mọi tình huống.</p>
+        </div>
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <div class="anim-banner">
+            <div class="anim-sweep"></div>
+            <span class="anim-float" style="font-size: 2.3rem;">🎣</span>
+          </div>
+          <h3>Kiên nhẫn khi đi câu cá</h3>
+          <p>Đi câu cá giúp thư giãn sau giờ học, đồng thời rèn sự tập trung và đức tính kiên nhẫn chờ đợi thành quả.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nguyen-tac" class="section-card reveal scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · SEC-04</span>
+      <div class="hud-sweep-line"></div>
+      <span class="eyebrow">04 · CHÂM NGÔN RÈN LUYỆN</span>
+      <h2>3 Nguyên tắc tôi luôn giữ vững</h2>
+      <p class="section-desc">Để trở thành một chiến sĩ Công an Công nghệ thông tin trong tương lai, tôi tự đặt ra cho mình những kỷ luật ngay từ hôm nay.</p>
+      <div class="grid-3">
+        <div class="bento-box unfold-box interactive-card tilt-card" style="border-top: 3px solid var(--primary);">
+          <h3>01. Kỷ luật tự giác</h3>
+          <p>Luôn hoàn thành bài tập đúng hạn, tự giác ôn luyện Toán và Tin học mỗi ngày mà không cần ai nhắc nhở.</p>
+        </div>
+        <div class="bento-box unfold-box interactive-card tilt-card" style="border-top: 3px solid var(--secondary);">
+          <h3>02. Không ngại thử thách</h3>
+          <p>Gặp bài toán khó hay lỗi lập trình không nản lòng, sẵn sàng tìm tòi cách giải mới và học hỏi từ thầy cô, bạn bè.</p>
+        </div>
+        <div class="bento-box unfold-box interactive-card tilt-card" style="border-top: 3px solid var(--emerald);">
+          <h3>03. Trung thực &amp; Chân thành</h3>
+          <p>Luôn sống ngay thẳng, sẵn sàng giúp đỡ bạn bè trong học tập và giữ tinh thần đoàn kết trong mọi hoạt động tập thể.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="thanh-tich-timelapse" class="section-card reveal scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · SEC-05</span>
+      <div class="hud-sweep-line"></div>
+      <span class="eyebrow">05 · THÀNH TÍCH &amp; TIME-LAPSE HÀNH TRÌNH</span>
+      <h2>Cột mốc đã đạt được &amp; Hướng đi tương lai</h2>
+      <p class="section-desc">Liên tục đạt danh hiệu Xuất sắc từ lớp 1 tới lớp 7, các chứng nhận VioEdu và time-lapse hành trình học tập.</p>
+
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <div class="anim-banner">
+            <div class="anim-sweep"></div>
+            <span class="anim-pulse-svg" style="font-size: 2.3rem;">🌟</span>
+          </div>
+          <h3>Chung kết 3 miền VioEdu</h3>
+          <p>Đạt thành tích <strong>Tài năng</strong> tại vòng thi tuyển chọn trực tuyến Chung kết 3 miền VioEdu năm học 2025–2026.</p>
+          <span class="mini-tag">Tài năng · 2025–2026</span>
+          <div class="cert-photo-frame" role="button" tabindex="0" title="Nhấn để xem phóng to giấy khen">
+            <span class="cert-zoom-hint">🔍 Xem rõ</span>
+            <img decoding="async" class="cert-real-img" src="assets/vioedu-chung-ket.webp" alt="Giấy chứng nhận Chung kết 3 miền VioEdu của Nguyễn Đức Nhật">
+            <div class="cert-photo-caption">
+              <span>Chung kết 3 miền · Lớp 6C</span>
+              <span>Tài năng</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <div class="anim-banner">
+            <div class="anim-sweep"></div>
+            <span class="anim-float" style="font-size: 2.3rem;">🏅</span>
+          </div>
+          <h3>Vòng cấp Xã/Phường/Đặc khu</h3>
+          <p>Đạt thành tích <strong>Hoàn thành</strong> vòng thi cấp Xã/Phường/Đặc khu Đấu trường VioEdu tổng hợp năm học 2025–2026.</p>
+          <span class="mini-tag">Hoàn thành · Hương Bình</span>
+          <div class="cert-photo-frame" role="button" tabindex="0" title="Nhấn để xem phóng to giấy khen">
+            <span class="cert-zoom-hint">🔍 Xem rõ</span>
+            <img decoding="async" class="cert-real-img" src="assets/vioedu-cap-xa.webp" alt="Giấy chứng nhận vòng thi cấp Xã VioEdu của Nguyễn Đức Nhật">
+            <div class="cert-photo-caption">
+              <span>Cấp Xã · Lớp 6C</span>
+              <span>Hoàn thành</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-box unfold-box interactive-card tilt-card">
+          <div class="anim-banner">
+            <div class="anim-sweep"></div>
+            <span class="anim-float" style="font-size: 2.3rem;">📝</span>
+          </div>
+          <h3>10 lần kiểm tra VioEdu</h3>
+          <p>Chứng nhận <strong>Nguyễn Đức Nhật</strong> đã hoàn thành <strong>10 lần kiểm tra</strong> trên hệ thống giáo dục trực tuyến VioEdu.</p>
+          <span class="mini-tag">10 lần KT · 23/07/2026</span>
+          <div class="cert-photo-frame" role="button" tabindex="0" title="Nhấn để xem phóng to giấy khen">
+            <span class="cert-zoom-hint">🔍 Xem rõ</span>
+            <img decoding="async" class="cert-real-img" src="assets/vioedu-10-lan-kiem-tra.webp" alt="Chứng nhận 10 lần kiểm tra VioEdu của Nguyễn Đức Nhật">
+            <div class="cert-photo-caption">
+              <span>10 lần kiểm tra</span>
+              <span>23/07/2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="projects-toolbar">
+        <span class="group-title" style="margin-bottom: 0;">🚀 KHO DỰ ÁN THỰC HÀNH &amp; LẬP TRÌNH (TRƯỢT NGANG XEM THÊM)</span>
+        <div class="proj-nav-btns">
+          <button type="button" class="proj-nav-btn" id="proj-prev" title="Dự án trước" aria-label="Dự án trước">‹</button>
+          <button type="button" class="proj-nav-btn" id="proj-next" title="Dự án tiếp theo" aria-label="Dự án tiếp theo">›</button>
+        </div>
+      </div>
+
+      <div class="proj-carousel" id="proj-carousel" style="margin-bottom: 24px;">
+        <div class="bento-box proj-card unfold-box interactive-card tilt-card" style="border-color: rgba(16, 185, 129, 0.48);">
+          <div>
+            <span class="mini-tag" style="margin-top: 0; margin-bottom: 8px;">🌱 CÔNG NGHỆ 7C · NHÓM 1</span>
+            <h3>Nhật ký trồng rau cải sạch</h3>
+            <p style="font-size: 0.9rem;">Hành trình 6 ngày (từ ngày 1 đến ngày 6) trồng rau cải hữu cơ cùng Nhóm 1 Lớp 7C và bài trình chiếu web tương tác tự lập trình.</p>
+            <div class="cert-photo-frame" role="button" tabindex="0" title="Nhấn để xem phóng to ảnh dự án rau cải sạch" style="margin-top: 10px;">
+              <span class="cert-zoom-hint">🔍 Xem rõ</span>
+              <img decoding="async" class="cert-real-img" src="assets/rau-cai-7c-thanh-pham.webp" alt="Thành phẩm dự án trồng rau cải sạch Nhóm 1 Lớp 7C" style="max-height: 170px; object-fit: cover;">
+              <div class="cert-photo-caption">
+                <span>Dự án rau cải · Nhóm 1</span>
+                <span>6 ngày</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <a href="https://ducnhat113.github.io/du-an-rau-cai-7c/" target="_blank" rel="noopener noreferrer" class="btn btn-glow" style="padding: 9px 16px; font-size: 0.85rem; width: 100%;">🌱 Xem bài trình chiếu Nhóm 1</a>
+          </div>
+        </div>
+
+        <div class="bento-box proj-card unfold-box interactive-card tilt-card" style="border-style: dashed; opacity: 0.88;">
+          <div>
+            <span class="mini-tag" style="margin-top: 0; margin-bottom: 8px; background: var(--accent-bg); color: var(--primary);">💻 SẮP RA MẮT</span>
+            <h3>Dự án tiếp theo (Lớp 7 → Cấp 3)</h3>
+            <p style="font-size: 0.9rem;">Không gian dành sẵn cho các trang web, bài tập Python/C++, sản phẩm Tin học trẻ và các dự án An toàn thông tin tiếp theo của Nguyễn Đức Nhật.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="timeline stagger-timeline collapsed" id="main-timeline">
+        <div class="timeline-item">
+          <span class="timeline-badge">BƯỚC 01 · LỚP 1 → LỚP 7</span>
+          <h3>⭐ Liên tục đạt danh hiệu Xuất sắc từ lớp 1 tới hiện tại</h3>
+          <p>Giữ vững phong độ học tập đều đặn và liên tục đạt danh hiệu Xuất sắc suốt từ lớp 1 đến lớp 7.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-badge">BƯỚC 02 · NĂM HỌC 2025–2026 (LỚP 6C)</span>
+          <h3>🏅 Đấu trường VioEdu cấp Xã &amp; Chung kết 3 miền</h3>
+          <p>Đạt thành tích <strong>Hoàn thành</strong> vòng cấp Xã/Phường/Đặc khu (Xã Hương Bình, Tỉnh Hà Tĩnh) và đạt thành tích <strong>Tài năng</strong> ở vòng thi tuyển chọn trực tuyến Chung kết 3 miền VioEdu năm học 2025–2026.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-badge">BƯỚC 03 · 23/07/2026</span>
+          <h3>📊 Hoàn thành 10 lần kiểm tra trên VioEdu</h3>
+          <p>Chứng nhận hoàn thành 10 lần kiểm tra trên hệ thống giáo dục trực tuyến VioEdu vào ngày 23-07-2026.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-badge">BƯỚC 04 · TỰ HỌC CÔNG NGHỆ</span>
+          <h3>💻 Xây dựng website cá nhân trên GitHub Pages</h3>
+          <p>Tự tìm hiểu HTML, CSS, JavaScript, làm hiệu ứng chuyển động &amp; khung tự bung, đưa trang lên GitHub Pages cùng hộp thư liên hệ.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-badge">BƯỚC 05 · DỰ ÁN CÔNG NGHỆ 7C (NHÓM 1)</span>
+          <h3>🌱 Nhật ký trồng rau cải sạch &amp; Slide trình chiếu web</h3>
+          <p>Hoàn thành dự án thực hành trồng rau cải hữu cơ 6 ngày cùng Nhóm 1 (phụ trách thu hoạch &amp; nghiệm thu cùng Thắng), đồng thời tự tay lập trình <a href="https://ducnhat113.github.io/du-an-rau-cai-7c/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">bài trình chiếu web tương tác nhiều hiệu ứng</a>.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-badge">BƯỚC 06 · HIỆN TẠI (LỚP 7 · PHÚC ĐỒNG)</span>
+          <h3>📐 Học sinh lớp 7 Trường TH&amp;THCS Phúc Đồng</h3>
+          <p>Tiếp tục rèn Toán học, Tin học, tư duy chiến thuật qua chơi cờ và tính kiên nhẫn qua đi câu cá.</p>
+        </div>
+
+        <div class="timeline-item dream-spotlight">
+          <span class="timeline-badge">BƯỚC 07 · MỤC TIÊU TƯƠNG LAI</span>
+          <h3>🛡️ Chiến sĩ Công an Công nghệ thông tin</h3>
+          <p>Phấn đấu thi vào khối trường Công an Nhân dân chuyên ngành Công nghệ thông tin / An ninh mạng để bảo vệ an toàn thông tin.</p>
+        </div>
+      </div>
+      <button type="button" class="tl-toggle-btn" id="tl-toggle-btn">🔽 Xem đầy đủ 7 cột mốc Time-lapse</button>
+    </section>
+
+    <section id="hoi-dap" class="section-card reveal scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · SEC-06</span>
+      <div class="hud-sweep-line"></div>
+      <span class="eyebrow">06 · GÓC KHÁM PHÁ</span>
+      <h2>Hỏi &amp; Đáp nhanh về tôi</h2>
+      <p class="section-desc">Bấm vào từng câu hỏi để xem câu trả lời chi tiết.</p>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-btn" type="button">
+            <span>🛡️ Tại sao tôi ước mơ làm Công an CNTT?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">Vì tôi muốn kết hợp niềm đam mê máy tính, lập trình với tinh thần kỷ luật để bảo vệ mọi người trước các nguy cơ trên mạng.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" type="button">
+            <span>❓ Toán học và Tin học liên quan gì với nhau?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">Toán học giúp rèn luyện tư duy logic chặt chẽ, đó chính là nền tảng quan trọng nhất để viết ra những dòng code chuẩn xác.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" type="button">
+            <span>♟️ Chơi cờ và câu cá giúp gì cho tôi?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">Chơi cờ rèn khả năng tính toán trước nhiều nước đi, còn đi câu cá giúp tôi giữ sự bình tĩnh và kiên nhẫn khi gặp bài toán hay lỗi code khó.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" type="button">
+            <span>📚 Bí quyết giữ Xuất sắc từ lớp 1 tới lớp 7 &amp; ôn VioEdu?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">Tôi giữ thói quen học đều đặn mỗi ngày, làm bài thực hành cẩn thận, ghi chép lại các dạng toán lạ và chủ động trao đổi với thầy cô, bạn bè.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" type="button">
+            <span>💻 Tôi học làm trang web này như thế nào?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">Tôi tự tìm hiểu cấu trúc HTML, CSS, JavaScript và sử dụng GitHub Pages để đưa trang web của mình lên mạng miễn phí.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gui-loi-nhan" class="section-card reveal scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · SEC-07</span>
+      <div class="hud-sweep-line"></div>
+      <span class="eyebrow">07 · HỘP THƯ KẾT NỐI</span>
+      <h2>Gửi lời nhắn trực tiếp cho Nguyễn Đức Nhật</h2>
+      <p class="section-desc">Để lại tên, lời chào và email (hoặc link Facebook) để tôi có thể trả lời lại bạn sớm nhất nhé.</p>
+      <form id="formspree-box" action="https://formspree.io/f/myewjqev" method="POST" style="display: flex; flex-direction: column; gap: 12px; max-width: 560px;">
+        <input type="text" name="Ten_nguoi_gui" class="form-input" placeholder="Tên của bạn là gì?" required>
+        <input type="text" name="Lien_he_phan_hoi" class="form-input" placeholder="Email hoặc link Facebook của bạn (để Nguyễn Đức Nhật trả lời lại)" required>
+        <textarea name="Loi_nhan" rows="4" class="form-input" style="resize: vertical;" placeholder="Nhập lời chào, câu hỏi về Toán, Công nghệ thông tin, cờ hoặc hẹn đi câu cá..." required></textarea>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.84rem;color:var(--muted);line-height:1.45;cursor:pointer;">
+          <input type="checkbox" id="consent-checkbox" name="dong_y_du_lieu" required style="margin-top:3px;accent-color:var(--primary);flex-shrink:0;">
+          <span>Tôi tự nguyện đồng ý gửi tên, kênh liên hệ và lời nhắn để Nguyễn Đức Nhật phản hồi (theo <a href="#chinh-sach-bao-mat" onclick="event.preventDefault();openPrivacyModal();" style="color:var(--primary);text-decoration:underline;">Chính sách bảo mật</a> &amp; Luật 91/2025/QH15). Tôi có quyền yêu cầu xem, chỉnh sửa hoặc xóa thông tin này bất cứ lúc nào.</span>
+        </label>
+        <button id="submit-btn" type="submit" class="btn btn-glow" style="border: none; width: fit-content;">Gửi lời nhắn ngay</button>
+        <div id="form-status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section id="lien-lac" class="section-card reveal scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · SEC-08</span>
+      <div class="hud-sweep-line"></div>
+      <span class="eyebrow">08 · GIỮ LIÊN LẠC</span>
+      <h2>Kết nối với Nguyễn Đức Nhật</h2>
+      <p class="section-desc">Nếu bạn muốn gửi lời chào, trò chuyện về Công nghệ thông tin, Toán, cờ hay câu cá, hãy tìm đến tôi qua những kênh dưới đây.</p>
+      <div class="btn-group" style="margin-bottom: 24px;">
+        <a id="btn-fb-hello" href="https://www.facebook.com/profile.php?id=61576630427190" target="_blank" rel="noopener noreferrer" class="btn btn-glow">Gửi lời chào</a>
+        <button id="copy-link-btn" type="button" class="btn btn-outline">📋 Sao chép link trang</button>
+      </div>
+      <div id="kenh-lien-lac">
+        <span class="group-title">KÊNH LIÊN LẠC</span>
+        <div class="social-grid">
+          <a href="https://www.facebook.com/profile.php?id=61576630427190" target="_blank" rel="noopener noreferrer" class="social-item">
+            <h3>Facebook</h3>
+            <span>Nguyễn Đức Nhật</span>
+          </a>
+          <a href="https://www.tiktok.com/@nguyen_duc_nhat113" target="_blank" rel="noopener noreferrer" class="social-item">
+            <h3>TikTok</h3>
+            <span>@nguyen_duc_nhat113</span>
+          </a>
+          <a href="https://www.instagram.com/nguyen_duc_nhat113" target="_blank" rel="noopener noreferrer" class="social-item">
+            <h3>Instagram</h3>
+            <span>@nguyen_duc_nhat113</span>
+          </a>
+          <a href="https://www.youtube.com/@ducnhat508" target="_blank" rel="noopener noreferrer" class="social-item">
+            <h3>YouTube</h3>
+            <span>@ducnhat508</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card footer-box reveal scroll-zoom hud-frame">
+      <span class="hud-tag">HUD · SYS-READY</span>
+      <div class="hud-sweep-line"></div>
+      <span class="eyebrow">CẢM ƠN BẠN ĐÃ GHÉ THĂM</span>
+      <h2>Rất vui vì bạn đã ở đây.</h2>
+      <p class="section-desc">Nếu có điều gì trong hành trình của Nguyễn Đức Nhật khiến bạn quan tâm, hãy gửi một lời chào hoặc cùng bắt đầu một cuộc trò chuyện.</p>
+      <div class="btn-group">
+        <a href="#kenh-lien-lac" class="btn btn-glow">Xem các trang cá nhân của tôi</a>
+      </div>
+      <div class="copyright">
+        <strong>Nguyễn Đức Nhật</strong>
+        Học sinh lớp 7 · Trường TH&amp;THCS Phúc Đồng
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 0.82rem;">
+          <button type="button" onclick="openPrivacyModal()" style="background:none;border:none;color:var(--primary);cursor:pointer;text-decoration:underline;font:inherit;padding:0;">🛡️ Chính sách bảo mật &amp; Thông tin vận hành</button>
+          <button type="button" onclick="resetCookieConsent()" style="background:none;border:none;color:var(--muted);cursor:pointer;text-decoration:underline;font:inherit;padding:0;">🍪 Cài đặt Cookie</button>
+        </div>
+        <div style="margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.05em; color: var(--primary); opacity: 0.85;">Created by Duc Nhat</div>
+      </div>
+    </section>
+  </main>
+
+  <button id="back-to-top" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+
+  <script>
+  const formEndpoint = "https://formspree.io/f/myewjqev";
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let scrollTicking = false;
+
+    function isFxActive() {
+      return !document.body.classList.contains("fx-off") && !prefersReducedMotion;
+    }
+
+    // 1. Sáng/Tối tự động theo giờ + chọn tay
+    const themeBtn = document.getElementById("theme-toggle");
+    let autoResetBtn = null;
+    let themeNoticeEl = null;
+    let noticeTimer = null;
+
+    function isDarkByClock() {
+      const hour = new Date().getHours();
+      return hour >= 18 || hour < 6;
+    }
+
+    function getClockLabel() {
+      const hour = new Date().getHours();
+      const hh = String(hour).padStart(2, "0");
+      return isDarkByClock() ? `Tối · ${hh}h` : `Sáng · ${hh}h`;
+    }
+
+    function ensureThemeControls() {
+      if (!themeBtn) return;
+      if (!autoResetBtn) {
+        autoResetBtn = document.createElement("button");
+        autoResetBtn.id = "auto-theme-reset";
+        autoResetBtn.type = "button";
+        autoResetBtn.className = "pill-btn";
+        themeBtn.insertAdjacentElement("afterend", autoResetBtn);
+        autoResetBtn.addEventListener("click", () => {
+          applyTheme(isDarkByClock(), false, true);
+        });
+      }
+      if (!themeNoticeEl) {
+        themeNoticeEl = document.createElement("div");
+        themeNoticeEl.id = "theme-mode-toast";
+        themeNoticeEl.setAttribute("role", "status");
+        themeNoticeEl.setAttribute("aria-live", "polite");
+        themeNoticeEl.style.cssText = [
+          "position: fixed",
+          "top: 68px",
+          "right: 16px",
+          "z-index: 9998",
+          "padding: 8px 14px",
+          "border-radius: 12px",
+          "font-size: 0.78rem",
+          "font-weight: 700",
+          "background: var(--surface)",
+          "color: var(--text)",
+          "border: 1px solid var(--primary)",
+          "box-shadow: var(--shadow)",
+          "opacity: 0",
+          "transform: translateY(-8px)",
+          "pointer-events: none",
+          "transition: opacity 0.25s ease, transform 0.25s ease"
+        ].join(";");
+        document.body.appendChild(themeNoticeEl);
+      }
+    }
+
+    function showThemeNotice(message) {
+      ensureThemeControls();
+      if (!themeNoticeEl) return;
+      clearTimeout(noticeTimer);
+      themeNoticeEl.textContent = message;
+      themeNoticeEl.style.opacity = "1";
+      themeNoticeEl.style.transform = "translateY(0)";
+      noticeTimer = setTimeout(() => {
+        themeNoticeEl.style.opacity = "0";
+        themeNoticeEl.style.transform = "translateY(-8px)";
+      }, 2600);
+    }
+
+    function getSavedManualTheme() {
+      try {
+        const val = localStorage.getItem("nhat_theme_mode");
+        return val === "dark" || val === "light" ? val : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function updateThemeButtonsUI(isDark, isManual) {
+      ensureThemeControls();
+      if (!themeBtn || !autoResetBtn) return;
+      if (isManual) {
+        themeBtn.textContent = isDark ? "☀️ Sáng (Tay)" : "🌙 Tối (Tay)";
+        autoResetBtn.textContent = "🕒 Tự động: Tắt";
+        autoResetBtn.classList.remove("auto-active");
+      } else {
+        themeBtn.textContent = isDark ? "☀️ Sáng" : "🌙 Tối";
+        autoResetBtn.textContent = `🕒 Tự động (${getClockLabel()})`;
+        autoResetBtn.classList.add("auto-active");
+      }
+    }
+
+    function applyTheme(isDark, saveManual = false, announce = false) {
+      document.body.classList.toggle("dark-mode", isDark);
+      if (saveManual) {
+        try { localStorage.setItem("nhat_theme_mode", isDark ? "dark" : "light"); } catch (_) {}
+        updateThemeButtonsUI(isDark, true);
+        if (announce) showThemeNotice(isDark ? "🌙 Đã chuyển sang chế độ Tối (chọn tay)" : "☀️ Đã chuyển sang chế độ Sáng (chọn tay)");
+      } else {
+        try { localStorage.removeItem("nhat_theme_mode"); } catch (_) {}
+        updateThemeButtonsUI(isDark, false);
+        if (announce) showThemeNotice(`🕒 Đã chuyển sang tự động theo giờ (${getClockLabel()})`);
+      }
+    }
+
+    const initialManual = getSavedManualTheme();
+    if (initialManual) {
+      applyTheme(initialManual === "dark", true, false);
+    } else {
+      applyTheme(isDarkByClock(), false, false);
+    }
+
+    setInterval(() => {
+      if (!getSavedManualTheme()) applyTheme(isDarkByClock(), false, false);
+    }, 60000);
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        applyTheme(!document.body.classList.contains("dark-mode"), true, true);
+      });
+    }
+
+    // 2. Cyber Network Canvas
+    const canvas = document.getElementById("cyber-canvas");
+    const ctx = canvas ? canvas.getContext("2d") : null;
+    let particles = [];
+    let cyberRafId = null;
+
+    function initParticles() {
+      if (!canvas) return;
+      particles = [];
+      for (let i = 0; i < 38; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.65,
+          vy: (Math.random() - 0.5) * 0.65,
+          r: Math.random() * 2 + 1
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      if (particles.length === 0) initParticles();
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function getHolidayCanvasTheme() {
+      const cl = document.body.classList;
+      if (cl.contains('holiday-tet')) return { colors: ['#fde047', '#ef4444', '#fb923c'], mode: 'rise' };
+      if (cl.contains('holiday-noel')) return { colors: ['#ffffff', '#4ade80', '#f87171'], mode: 'snow' };
+      if (cl.contains('holiday-halloween')) return { colors: ['#f97316', '#a855f7', '#fde047'], mode: 'float' };
+      if (cl.contains('holiday-national')) return { colors: ['#facc15', '#ef4444', '#ffffff'], mode: 'rise' };
+      if (cl.contains('holiday-flower')) return { colors: ['#f472b6', '#c084fc', '#fda4af'], mode: 'float' };
+      if (cl.contains('holiday-midautumn')) return { colors: ['#fbbf24', '#fde047', '#fb7185'], mode: 'rise' };
+      return null;
+    }
+
+    function drawCyber() {
+      if (!canvas || !ctx || !isFxActive()) {
+        cyberRafId = null;
+        return;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const hTheme = getHolidayCanvasTheme();
+
+      if (hTheme) {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (hTheme.mode === 'rise') {
+            p.x += p.vx * 0.5;
+            p.y -= Math.abs(p.vy) * 0.7 + 0.25;
+            if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+          } else if (hTheme.mode === 'snow') {
+            p.x += Math.sin(p.y * 0.02 + i) * 0.45;
+            p.y += Math.abs(p.vy) * 0.65 + 0.35;
+            if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
+          } else {
+            p.x += p.vx * 0.7;
+            p.y += p.vy * 0.7;
+          }
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+
+          const color = hTheme.colors[i % hTheme.colors.length];
+          ctx.save();
+          ctx.globalAlpha = 0.55;
+          ctx.fillStyle = color;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "#38bdf8";
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${1 - dist / 115})`;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      cyberRafId = requestAnimationFrame(drawCyber);
+    }
+
+    function startCyberLoop() {
+      if (isFxActive() && !cyberRafId && canvas && ctx) {
+        resizeCanvas();
+        drawCyber();
+      }
+    }
+
+    function stopCyberLoop() {
+      if (cyberRafId) {
+        cancelAnimationFrame(cyberRafId);
+        cyberRafId = null;
+      }
+      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // 3. FX Toggle + Scroll/Nav refs
+    const fxBtn = document.getElementById("fx-toggle");
+    const progressBar = document.getElementById("scroll-progress");
+    const backToTopBtn = document.getElementById("back-to-top");
+    const sections = document.querySelectorAll("main section[id]");
+    const navAnchors = document.querySelectorAll("#nav-links a[href^='#']");
+    // Lấy tất cả section lớn trên trang để từ mục 01 trở xuống đều có hiệu ứng phóng to khi lướt qua
+    const zoomSections = document.querySelectorAll("main > section.hero-card, main > section.section-card");
+    zoomSections.forEach(sec => sec.classList.add("scroll-zoom"));
+
+    function updateScrollEffects() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (progressBar) progressBar.style.width = percent + "%";
+      if (backToTopBtn) backToTopBtn.classList.toggle("show", scrollTop > 400);
+
+      if (isFxActive()) {
+        const vh = window.innerHeight || 1;
+        const centerY = vh * 0.5;
+        zoomSections.forEach(sec => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > vh) {
+            sec.style.setProperty("--zoom", "0.91");
+            sec.style.setProperty("--zoom-glow", "0px");
+            sec.style.setProperty("--zoom-glow-alpha", "0");
+            return;
+          }
+          // Tính theo tâm của từng section để mọi mục (kể cả mục dài) đều phóng to khi vào giữa và thu nhỏ khi trôi đi
+          const secCenter = rect.top + rect.height * 0.5;
+          const maxDist = vh * 0.55 + rect.height * 0.45;
+          const normDist = Math.min(Math.abs(secCenter - centerY) / maxDist, 1);
+          const closeness = 1 - normDist;
+          const eased = closeness * closeness * (3 - 2 * closeness);
+          const zoom = 0.91 + eased * 0.12; // 0.91 (thu nhỏ khi ở rìa) -> 1.03 (phóng to khi ở giữa)
+          const glowSize = Math.round(eased * 34);
+          const glowAlpha = (eased * 0.28).toFixed(2);
+          sec.style.setProperty("--zoom", zoom.toFixed(3));
+          sec.style.setProperty("--zoom-glow", `${glowSize}px`);
+          sec.style.setProperty("--zoom-glow-alpha", glowAlpha);
+        });
+      }
+
+      let currentId = "";
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 130) currentId = sec.getAttribute("id");
+      });
+      navAnchors.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+      });
+
+      scrollTicking = false;
+    }
+
+    function applyFx(isOff, save = true) {
+      document.body.classList.toggle("fx-off", isOff);
+      if (fxBtn) fxBtn.textContent = isOff ? "✨ FX Tắt" : "✨ FX Bật";
+      if (save) {
+        try { localStorage.setItem("nhat_fx", isOff ? "off" : "on"); } catch (_) {}
+      }
+      if (isOff || prefersReducedMotion) {
+        stopCyberLoop();
+        zoomSections.forEach(el => {
+          el.style.setProperty("--zoom", "1");
+          el.style.setProperty("--zoom-glow", "0px");
+          el.style.setProperty("--zoom-glow-alpha", "0");
+        });
+      } else {
+        setTimeout(startCyberLoop, 180);
+        updateScrollEffects();
+      }
+    }
+
+    let savedFx = null;
+    try { savedFx = localStorage.getItem("nhat_fx"); } catch (_) {}
+    applyFx(savedFx ? savedFx === "off" : prefersReducedMotion, false);
+
+    if (fxBtn) {
+      fxBtn.addEventListener("click", () => {
+        applyFx(!document.body.classList.contains("fx-off"), true);
+      });
+    }
+
+    // 4. Sao băng phủ kín toàn nền sau (56 vệt)
+    const meteorField = document.getElementById("meteor-field");
+    if (meteorField) {
+      const totalMeteors = 56;
+      for (let i = 0; i < totalMeteors; i++) {
+        const m = document.createElement("span");
+        m.className = "meteor";
+        const topPct = ((i * 19 + (i % 5) * 3.7) % 104) - 2;
+        const leftPct = ((i * 29 + (i % 7) * 6.4) % 108) - 2;
+        const lenPx = 115 + ((i * 23) % 105);
+        const thickPx = i % 5 === 0 ? 3.2 : (i % 2 === 0 ? 2.4 : 1.9);
+        const angleDeg = -26 - (i % 13);
+        const durSec = (3.4 + ((i * 7) % 34) / 10).toFixed(1) + "s";
+        const delaySec = (-((i * 13) % 48) / 10).toFixed(1) + "s";
+
+        m.style.top = topPct.toFixed(1) + "%";
+        m.style.left = leftPct.toFixed(1) + "%";
+        m.style.setProperty("--len", lenPx + "px");
+        m.style.setProperty("--thick", thickPx + "px");
+        m.style.setProperty("--angle", angleDeg + "deg");
+        m.style.setProperty("--dur", durSec);
+        m.style.setProperty("--delay", delaySec);
+        meteorField.appendChild(m);
+      }
+    }
+
+    // 5. Typing effect
+    const phrases = [
+      "NGUYỄN ĐỨC NHẬT · Lớp 7 Trường TH&THCS Phúc Đồng",
+      "Xuất sắc từ lớp 1 tới lớp 7 · Tài năng VioEdu",
+      "Đam mê Toán học & Công nghệ thông tin",
+      "Ước mơ: Chiến sĩ Công an Công nghệ thông tin"
+    ];
+    let pIdx = 0, cIdx = 0, isDeleting = false;
+    const typingEl = document.getElementById("typing-text");
+
+    function typeLoop() {
+      if (!typingEl) return;
+      if (prefersReducedMotion) {
+        typingEl.textContent = phrases[0];
+        return;
+      }
+      const current = phrases[pIdx];
+      typingEl.textContent = isDeleting
+        ? current.substring(0, --cIdx)
+        : current.substring(0, ++cIdx);
+
+      let speed = isDeleting ? 35 : 70;
+      if (!isDeleting && cIdx === current.length) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && cIdx === 0) {
+        isDeleting = false;
+        pIdx = (pIdx + 1) % phrases.length;
+        speed = 400;
+      }
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // 6. Mini terminal
+    const cmdResponses = {
+      muc_tieu: "▶ Nguyễn Đức Nhật — Trở thành chiến sĩ Công an làm việc trong lĩnh vực Công nghệ thông tin & An ninh mạng.",
+      thanh_tich: "▶ Xuất sắc từ lớp 1 tới lớp 7 · VioEdu 2025–2026: Tài năng Chung kết 3 miền & Hoàn thành cấp Xã · 10 lần kiểm tra (23/07/2026).",
+      vioedu: "▶ Tài năng Chung kết 3 miền & Hoàn thành cấp Xã (2025–2026), hoàn thành 10 lần kiểm tra (23/07/2026).",
+      so_thich: "▶ Giải Toán, tự học lập trình HTML/CSS/JS, chơi cờ tư duy và câu cá rèn tính kiên nhẫn.",
+      lien_he: "▶ Gửi lời nhắn ở mục Hộp thư bên dưới hoặc kết nối qua Facebook: Nguyễn Đức Nhật."
+    };
+    const termOutput = document.getElementById("term-output");
+    let termTimer = null;
+
+    function runCommand(cmdKey) {
+      if (!termOutput) return;
+      clearTimeout(termTimer);
+      const text = cmdResponses[cmdKey] || cmdResponses.muc_tieu;
+      if (!isFxActive()) {
+        termOutput.textContent = text;
+        return;
+      }
+      termOutput.textContent = "";
+      let idx = 0;
+      function step() {
+        termOutput.textContent = text.substring(0, ++idx);
+        if (idx < text.length) termTimer = setTimeout(step, 16);
+      }
+      step();
+    }
+
+    document.querySelectorAll(".cmd-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".cmd-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        runCommand(chip.dataset.cmd);
+      });
+    });
+    runCommand("muc_tieu");
+
+    // 7. Scramble
+    const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&@$";
+    document.querySelectorAll(".scramble-text").forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        if (!isFxActive()) return;
+        const target = el.dataset.value;
+        let iteration = 0;
+        clearInterval(el.scrambleInterval);
+        el.scrambleInterval = setInterval(() => {
+          el.textContent = target.split("").map((char, index) => {
+            if (char === " ") return " ";
+            if (index < iteration) return target[index];
+            return chars[Math.floor(Math.random() * chars.length)];
+          }).join("");
+          if (iteration >= target.length) clearInterval(el.scrambleInterval);
+          iteration += 1 / 2;
+        }, 28);
+      });
+    });
+
+    // 8. Count-up
+    document.querySelectorAll(".count-up").forEach(el => {
+      const target = parseInt(el.dataset.target, 10);
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      if (prefersReducedMotion) {
+        el.textContent = `${prefix}${target}${suffix}`;
+        return;
+      }
+      let current = 0;
+      const increment = target / 28;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          el.textContent = `${prefix}${target}${suffix}`;
+          clearInterval(timer);
+        } else {
+          el.textContent = `${prefix}${Math.floor(current)}${suffix}`;
+        }
+      }, 25);
+    });
+
+    // 9. Click ripple
+    document.addEventListener("click", e => {
+      if (!isFxActive()) return;
+      const ripple = document.createElement("span");
+      ripple.className = "click-ripple";
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 620);
+    });
+
+    // 10. Bento tilt & spotlight
+    document.querySelectorAll(".interactive-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mouse-x", `${x}px`);
+        card.style.setProperty("--mouse-y", `${y}px`);
+        if (isFxActive() && card.classList.contains("tilt-card")) {
+          const rx = ((y / rect.height) - 0.5) * -6;
+          const ry = ((x / rect.width) - 0.5) * 6;
+          card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+        }
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    // 11. FAQ
+    document.querySelectorAll(".faq-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+
+    // 12. Scroll progress & zoom
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        requestAnimationFrame(updateScrollEffects);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    updateScrollEffects();
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+    }
+
+    // 13. Reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("active");
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(el => {
+      el.classList.add("active");
+      observer.observe(el);
+    });
+
+    // 14. Sparkles
+    function spawnSparkles(x, y) {
+      if (!isFxActive()) return;
+      const colors = ["#38bdf8", "#34d399", "#2563eb", "#facc15"];
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement("span");
+        const angle = (Math.PI * 2 * i) / 18;
+        const dist = 45 + Math.random() * 45;
+        dot.style.cssText = `
+          position: fixed;
+          left: ${x}px;
+          top: ${y}px;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: ${colors[i % colors.length]};
+          pointer-events: none;
+          z-index: 9999;
+          transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+        `;
+        document.body.appendChild(dot);
+        requestAnimationFrame(() => {
+          dot.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0.2)`;
+          dot.style.opacity = "0";
+        });
+        setTimeout(() => dot.remove(), 700);
+      }
+    }
+
+    // 15. Form AJAX
+    const form = document.getElementById("formspree-box");
+    const statusEl = document.getElementById("form-status");
+    const submitBtn = document.getElementById("submit-btn");
+
+    if (form && statusEl && submitBtn) {
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const nameVal = form.elements["Ten_nguoi_gui"].value.trim();
+        const contactVal = form.elements["Lien_he_phan_hoi"].value.trim();
+        const msgVal = form.elements["Loi_nhan"].value.trim();
+
+        if (nameVal.length < 2 || contactVal.length < 4 || msgVal.length < 4) {
+          statusEl.style.display = "block";
+          statusEl.style.color = "#ef4444";
+          statusEl.textContent = "⚠️ Vui lòng nhập đầy đủ tên, kênh liên hệ và lời nhắn (ít nhất vài ký tự).";
+          return;
+        }
+
+        submitBtn.textContent = "Đang gửi...";
+        submitBtn.disabled = true;
+        try {
+          const response = await fetch(formEndpoint, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { "Accept": "application/json" }
+          });
+          if (response.ok) {
+            statusEl.style.display = "block";
+            statusEl.style.color = "var(--emerald)";
+            statusEl.textContent = "✅ Đã gửi lời nhắn thành công! Nguyễn Đức Nhật sẽ phản hồi bạn sớm nhất nhé.";
+            const rect = submitBtn.getBoundingClientRect();
+            spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            form.reset();
+          } else {
+            throw new Error("Lỗi gửi");
+          }
+        } catch (_) {
+          statusEl.style.display = "block";
+          statusEl.style.color = "#ef4444";
+          statusEl.textContent = "❌ Có lỗi xảy ra, bạn thử lại hoặc nhắn qua Facebook nhé!";
+        } finally {
+          submitBtn.textContent = "Gửi lời nhắn ngay";
+          submitBtn.disabled = false;
+        }
+      });
+    }
+
+    // 16. Copy link
+    const copyBtn = document.getElementById("copy-link-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          const oldText = copyBtn.textContent;
+          copyBtn.textContent = "✅ Đã sao chép link!";
+          setTimeout(() => { copyBtn.textContent = oldText; }, 1800);
+        } catch (_) {
+          copyBtn.textContent = "📋 Hãy copy từ thanh địa chỉ";
+        }
+      });
+    }
+
+
+  </script>
+
+  <div id="cert-lightbox" class="cert-lightbox" role="dialog" aria-modal="true" aria-label="Xem phóng to giấy khen">
+    <div class="cert-lightbox-inner">
+      <img decoding="async" id="cert-lightbox-img" class="cert-lightbox-img" src="assets/avatar.webp" alt="Xem phóng to giấy khen">
+      <div class="cert-lightbox-bar">
+        <span id="cert-lightbox-caption"></span>
+        <div class="cert-lb-controls">
+          <button id="cert-lb-prev" class="cert-lb-btn" type="button" aria-label="Giấy khen trước">‹ Trước</button>
+          <button id="cert-lb-next" class="cert-lb-btn" type="button" aria-label="Giấy khen tiếp theo">Sau ›</button>
+          <button id="cert-lb-close" class="cert-lb-btn" type="button" aria-label="Đóng">✕ Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const frames = Array.from(document.querySelectorAll(".cert-photo-frame"));
+      const lightbox = document.getElementById("cert-lightbox");
+      const lbImg = document.getElementById("cert-lightbox-img");
+      const lbCaption = document.getElementById("cert-lightbox-caption");
+      const lbClose = document.getElementById("cert-lb-close");
+      const lbPrev = document.getElementById("cert-lb-prev");
+      const lbNext = document.getElementById("cert-lb-next");
+      if (!frames.length || !lightbox || !lbImg) return;
+
+      let currentIdx = 0;
+
+      function showCert(idx) {
+        currentIdx = (idx + frames.length) % frames.length;
+        const frame = frames[currentIdx];
+        const img = frame.querySelector("img");
+        const cap = frame.querySelector(".cert-photo-caption");
+        if (!img) return;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || "Giấy khen VioEdu";
+        lbCaption.textContent = cap ? cap.innerText.replace(/\s+/g, " ").trim() : (img.alt || "");
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      frames.forEach((frame, idx) => {
+        frame.addEventListener("click", () => showCert(idx));
+        frame.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            showCert(idx);
+          }
+        });
+      });
+
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lbPrev) lbPrev.addEventListener("click", e => { e.stopPropagation(); showCert(currentIdx - 1); });
+      if (lbNext) lbNext.addEventListener("click", e => { e.stopPropagation(); showCert(currentIdx + 1); });
+
+      lightbox.addEventListener("click", e => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") showCert(currentIdx - 1);
+        else if (e.key === "ArrowRight") showCert(currentIdx + 1);
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // A. Hạt cyber bay lên nền
+      const dustField = document.getElementById("cyber-dust");
+      if (dustField) {
+        for (let i = 0; i < 24; i++) {
+          const d = document.createElement("span");
+          d.className = "dust-dot";
+          const size = 2 + (i % 4);
+          d.style.width = size + "px";
+          d.style.height = size + "px";
+          d.style.left = ((i * 17 + (i % 3) * 7) % 98) + "%";
+          d.style.setProperty("--dur", (8 + (i % 7) * 1.4).toFixed(1) + "s");
+          d.style.setProperty("--delay", (-((i * 11) % 12)).toFixed(1) + "s");
+          dustField.appendChild(d);
+        }
+      }
+
+      // B. Con trỏ hào quang Cyber (desktop / chuột)
+      const aura = document.getElementById("cursor-aura");
+      if (aura && window.matchMedia("(pointer: fine)").matches) {
+        let ax = -500, ay = -500, tx = -500, ty = -500, auraActive = false;
+        document.addEventListener("mousemove", e => {
+          if (typeof isFxActive === "function" && !isFxActive()) {
+            aura.style.opacity = "0";
+            return;
+          }
+          tx = e.clientX;
+          ty = e.clientY;
+          if (!auraActive) {
+            ax = tx; ay = ty;
+            auraActive = true;
+          }
+          aura.style.opacity = "1";
+        }, { passive: true });
+
+        document.addEventListener("mouseleave", () => {
+          aura.style.opacity = "0";
+        });
+
+        (function animateAura() {
+          if (auraActive) {
+            ax += (tx - ax) * 0.16;
+            ay += (ty - ay) * 0.16;
+            aura.style.left = ax.toFixed(1) + "px";
+            aura.style.top = ay.toFixed(1) + "px";
+          }
+          requestAnimationFrame(animateAura);
+        })();
+      }
+
+      // C. Nút nam châm (Magnetic Buttons)
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".btn-glow, .btn-glass, .pill-btn").forEach(btn => {
+          btn.addEventListener("mousemove", e => {
+            if (typeof isFxActive === "function" && !isFxActive()) return;
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+            btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+          });
+          btn.addEventListener("mouseleave", () => {
+            btn.style.transform = "";
+          });
+        });
+      }
+
+      // D. Bắn tia sáng ăn mừng khi bấm mở giấy khen
+      document.querySelectorAll(".cert-photo-frame").forEach(frame => {
+        frame.addEventListener("click", e => {
+          if (typeof spawnSparkles === "function") {
+            const x = e.clientX || (frame.getBoundingClientRect().left + frame.offsetWidth / 2);
+            const y = e.clientY || (frame.getBoundingClientRect().top + frame.offsetHeight / 2);
+            spawnSparkles(x, y);
+          }
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // 1. Vệt sao băng theo chuột
+      if (window.matchMedia("(pointer: fine)").matches) {
+        let lastSparkTime = 0;
+        document.addEventListener("mousemove", e => {
+          if (typeof isFxActive === "function" && !isFxActive()) return;
+          const now = performance.now();
+          if (now - lastSparkTime < 34) return;
+          lastSparkTime = now;
+          const sp = document.createElement("span");
+          sp.className = "mouse-spark";
+          sp.style.left = e.clientX + "px";
+          sp.style.top = e.clientY + "px";
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), 560);
+        }, { passive: true });
+      }
+
+      // 2. Giải mã tiêu đề H2 khi cuộn tới
+      const decodeChars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#@%";
+      const h2Observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting || entry.target.dataset.decoded) return;
+          entry.target.dataset.decoded = "1";
+          if (typeof isFxActive === "function" && !isFxActive()) return;
+          const el = entry.target;
+          const original = el.textContent;
+          let step = 0;
+          const timer = setInterval(() => {
+            el.textContent = original.split("").map((ch, idx) => {
+              if (ch === " ") return " ";
+              if (idx < step) return original[idx];
+              return decodeChars[Math.floor(Math.random() * decodeChars.length)];
+            }).join("");
+            step += 1.2;
+            if (step >= original.length) {
+              el.textContent = original;
+              clearInterval(timer);
+            }
+          }, 22);
+        });
+      }, { threshold: 0.45 });
+      document.querySelectorAll("main section h2").forEach(h2 => h2Observer.observe(h2));
+
+      // 3. Nghiêng 3D cho các ô thống kê & thẻ mạng xã hội
+      document.querySelectorAll(".stat-item, .social-item").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          if (typeof isFxActive === "function" && !isFxActive()) return;
+          const r = card.getBoundingClientRect();
+          const rx = (((e.clientY - r.top) / r.height) - 0.5) * -8;
+          const ry = (((e.clientX - r.left) / r.width) - 0.5) * 8;
+          card.style.transform = `perspective(600px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+
+      // 4. Sáng góc HUD cho mục đang ở giữa màn hình + hiện % cuộn trên nút Back-to-Top
+      const hudFrames = document.querySelectorAll(".hud-frame");
+      const topBtn = document.getElementById("back-to-top");
+      function updateFocusAndTop() {
+        const vh = window.innerHeight || 1;
+        const mid = vh * 0.5;
+        hudFrames.forEach(f => {
+          const r = f.getBoundingClientRect();
+          const isMid = r.top <= mid + 60 && r.bottom >= mid - 60;
+          f.classList.toggle("in-focus", isMid && (typeof isFxActive !== "function" || isFxActive()));
+        });
+        if (topBtn) {
+          const maxScroll = document.documentElement.scrollHeight - vh;
+          const pct = maxScroll > 0 ? Math.min(100, Math.round((window.scrollY / maxScroll) * 100)) : 0;
+          topBtn.textContent = pct > 5 ? `${pct}%` : "↑";
+          topBtn.style.fontSize = pct > 5 ? "0.72rem" : "1.1rem";
+        }
+      }
+      window.addEventListener("scroll", () => requestAnimationFrame(updateFocusAndTop), { passive: true });
+      updateFocusAndTop();
+
+      // 5. Xóa màn quét khởi động sau khi chạy xong
+      const bootEl = document.getElementById("cyber-boot-sweep");
+      if (bootEl) setTimeout(() => bootEl.remove(), 1100);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // 1. Mưa ma trận nhị phân 0/1 nhẹ nhàng phía sau nền
+      const mCanvas = document.getElementById("matrix-rain-bg");
+      const mCtx = mCanvas ? mCanvas.getContext("2d") : null;
+      if (mCanvas && mCtx) {
+        let cols = 0;
+        let drops = [];
+        const fontSize = 15;
+
+        function initMatrix() {
+          mCanvas.width = window.innerWidth;
+          mCanvas.height = window.innerHeight;
+          cols = Math.floor(mCanvas.width / fontSize);
+          drops = Array.from({ length: cols }, () => Math.random() * -40);
+        }
+        initMatrix();
+        window.addEventListener("resize", initMatrix);
+
+        let lastDraw = 0;
+        function drawMatrix(ts) {
+          if (typeof isFxActive === "function" && !isFxActive()) {
+            mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+            requestAnimationFrame(drawMatrix);
+            return;
+          }
+          if (ts - lastDraw > 65) {
+            lastDraw = ts;
+            const isDark = document.body.classList.contains("dark-mode");
+            mCtx.fillStyle = isDark ? "rgba(5, 8, 17, 0.14)" : "rgba(238, 243, 249, 0.18)";
+            mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+            mCtx.fillStyle = isDark ? "#38bdf8" : "#0284c7";
+            mCtx.font = fontSize + "px 'JetBrains Mono', monospace";
+
+            for (let i = 0; i < drops.length; i++) {
+              const ch = Math.random() > 0.5 ? "1" : "0";
+              mCtx.fillText(ch, i * fontSize, drops[i] * fontSize);
+              if (drops[i] * fontSize > mCanvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+              }
+              drops[i]++;
+            }
+          }
+          requestAnimationFrame(drawMatrix);
+        }
+        requestAnimationFrame(drawMatrix);
+      }
+
+
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // Parallax 3D nhẹ cho nền sao băng theo chuột
+      const mf = document.getElementById("meteor-field");
+      if (mf && window.matchMedia("(pointer: fine)").matches) {
+        document.addEventListener("mousemove", e => {
+          if (typeof isFxActive === "function" && !isFxActive()) {
+            mf.style.transform = "";
+            return;
+          }
+          const px = ((e.clientX / window.innerWidth) - 0.5) * -18;
+          const py = ((e.clientY / window.innerHeight) - 0.5) * -18;
+          mf.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+        }, { passive: true });
+      }
+
+      // Bắn pháo sáng khi nhấp đúp bất kỳ đâu hoặc bấm vào huy hiệu Công an CNTT
+      document.addEventListener("dblclick", e => {
+        if (typeof spawnSparkles === "function") spawnSparkles(e.clientX, e.clientY);
+      });
+      const badgeTech = document.querySelector(".badge-tech");
+      if (badgeTech) {
+        badgeTech.style.cursor = "pointer";
+        badgeTech.addEventListener("click", e => {
+          if (typeof spawnSparkles === "function") spawnSparkles(e.clientX, e.clientY);
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function () {
+
+
+      // 2. Sóng lan khi bấm nút đổi Sáng/Tối
+      const tBtn = document.getElementById("theme-toggle");
+      if (tBtn) {
+        tBtn.addEventListener("click", () => {
+          if (typeof isFxActive === "function" && !isFxActive()) return;
+          const r = tBtn.getBoundingClientRect();
+          const w = document.createElement("span");
+          w.className = "theme-wave";
+          w.style.left = (r.left + r.width / 2) + "px";
+          w.style.top = (r.top + r.height / 2) + "px";
+          document.body.appendChild(w);
+          setTimeout(() => w.remove(), 680);
+        });
+      }
+    })();
+  </script>
+
+  <nav class="side-dot-nav" id="side-dot-nav" aria-label="Điều hướng nhanh theo mục"></nav>
+
+  <script>
+    (function () {
+      const dotNav = document.getElementById("side-dot-nav");
+      const targetSecs = Array.from(document.querySelectorAll("main > section"));
+      if (!dotNav || !targetSecs.length) return;
+
+      const labels = [
+        "Đầu trang", "Câu chuyện", "Kỹ năng", "Sở thích",
+        "Nguyên tắc", "Thành tích", "Hỏi đáp", "Gửi lời nhắn", "Liên hệ", "Cuối trang"
+      ];
+
+      const dots = targetSecs.map((sec, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "side-dot";
+        b.dataset.label = labels[idx] || `Mục ${idx + 1}`;
+        b.setAttribute("aria-label", b.dataset.label);
+        b.addEventListener("click", () => {
+          sec.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        dotNav.appendChild(b);
+        return b;
+      });
+
+      function syncDots() {
+        const mid = (window.innerHeight || 1) * 0.5;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        targetSecs.forEach((sec, idx) => {
+          const r = sec.getBoundingClientRect();
+          const c = r.top + r.height * 0.5;
+          const d = Math.abs(c - mid);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = idx;
+          }
+        });
+        dots.forEach((d, i) => d.classList.toggle("active", i === bestIdx));
+      }
+
+      window.addEventListener("scroll", () => requestAnimationFrame(syncDots), { passive: true });
+      syncDots();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const car = document.getElementById('proj-carousel');
+      const prevBtn = document.getElementById('proj-prev');
+      const nextBtn = document.getElementById('proj-next');
+      if (car && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => car.scrollBy({ left: -360, behavior: 'smooth' }));
+        nextBtn.addEventListener('click', () => car.scrollBy({ left: 360, behavior: 'smooth' }));
+      }
+
+      const tl = document.getElementById('main-timeline');
+      const tlBtn = document.getElementById('tl-toggle-btn');
+      if (tl && tlBtn) {
+        tlBtn.addEventListener('click', () => {
+          const isCollapsed = tl.classList.toggle('collapsed');
+          tlBtn.textContent = isCollapsed ? '🔽 Xem đầy đủ 7 cột mốc Time-lapse' : '🔼 Thu gọn bớt Time-lapse';
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const fwCanvas = document.getElementById('holiday-fireworks');
+      const fwCtx = fwCanvas ? fwCanvas.getContext('2d') : null;
+      const cornerDecor = document.getElementById('holiday-corner-decor');
+      const bannerEl = document.getElementById('holiday-banner');
+      const hbTag = document.getElementById('hb-tag');
+      const hbText = document.getElementById('hb-text');
+      const hbCountdown = document.getElementById('hb-countdown');
+      const hbClose = document.getElementById('hb-close');
+      const navBadge = document.getElementById('nav-holiday-badge');
+
+      const themeClasses = [
+        'holiday-noel', 'holiday-tet', 'holiday-halloween',
+        'holiday-national', 'holiday-flower', 'holiday-midautumn'
+      ];
+
+      let countdownTimer = null;
+      let bannerDismissed = false;
+      if (hbClose) {
+        hbClose.addEventListener('click', () => {
+          bannerDismissed = true;
+          if (bannerEl) bannerEl.hidden = true;
+        });
+      }
+
+      const CAN = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
+      const CHI = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+      const CHI_ICON = ['🐒', '🐓', '🐕', '🐖', '🐭', '🐮', '🐯', '🐇', '🐉', '🐍', '🐴', '🐐'];
+      function getLunarZodiac(lunarYear) {
+        return { name: CAN[lunarYear % 10] + ' ' + CHI[lunarYear % 12], icon: CHI_ICON[lunarYear % 12] };
+      }
+
+      function jdFromDate(dd, mm, yy) {
+        const a = Math.floor((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
+        let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+        if (jd < 2299161) jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+        return jd;
+      }
+      function jdToDate(jd) {
+        let a, b, c;
+        if (jd > 2299160) { a = jd + 32044; b = Math.floor((4 * a + 3) / 146097); c = a - Math.floor((b * 146097) / 4); }
+        else { b = 0; c = jd + 32082; }
+        const d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor((1461 * d) / 4), m = Math.floor((5 * e + 2) / 153);
+        return [e - Math.floor((153 * m + 2) / 5) + 1, m + 3 - 12 * Math.floor(m / 10), b * 100 + d - 4800 + Math.floor(m / 10)];
+      }
+      function getNewMoonDay(k, tz) {
+        const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = Math.PI / 180;
+        let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+        const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+        const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+        const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+        let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M) - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr) + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr)) - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M)) - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr)) + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+        const deltat = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3 : -0.000278 + 0.000265 * T + 0.000262 * T2;
+        return Math.floor(Jd1 + C1 - deltat + 0.5 + tz / 24);
+      }
+      function getSunLongitude(jdn, tz) {
+        const T = (jdn - 2451545.5 - tz / 24) / 36525, T2 = T * T, dr = Math.PI / 180;
+        const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+        const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+        const DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M) + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+        let L = (L0 + DL) * dr;
+        L -= Math.PI * 2 * Math.floor(L / (Math.PI * 2));
+        return Math.floor((L / Math.PI) * 6);
+      }
+      function getLunarMonth11(yy, tz) {
+        const off = jdFromDate(31, 12, yy) - 2415021;
+        let nm = getNewMoonDay(Math.floor(off / 29.530588853), tz);
+        if (getSunLongitude(nm, tz) >= 9) nm = getNewMoonDay(Math.floor(off / 29.530588853) - 1, tz);
+        return nm;
+      }
+      function getLeapMonthOffset(a11, tz) {
+        const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+        let last = 0, i = 1, arc = getSunLongitude(getNewMoonDay(k + i, tz), tz);
+        do { last = arc; i++; arc = getSunLongitude(getNewMoonDay(k + i, tz), tz); } while (arc !== last && i < 14);
+        return i - 1;
+      }
+      function lunarToSolarDate(lDay, lMonth, lYear) {
+        const tz = 7;
+        const a11 = lMonth < 11 ? getLunarMonth11(lYear - 1, tz) : getLunarMonth11(lYear, tz);
+        const b11 = lMonth < 11 ? getLunarMonth11(lYear, tz) : getLunarMonth11(lYear + 1, tz);
+        const k = Math.floor(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+        let off = lMonth - 11; if (off < 0) off += 12;
+        if (b11 - a11 > 365) {
+          const leapOff = getLeapMonthOffset(a11, tz);
+          if (off >= leapOff) off += 1;
+        }
+        const [sd, sm, sy] = jdToDate(getNewMoonDay(k + off, tz) + lDay - 1);
+        return new Date(sy, sm - 1, sd, 0, 0, 0);
+      }
+
+      function isBlackFridayWindow(dateObj) {
+        if (dateObj.getMonth() !== 10) return false;
+        const y = dateObj.getFullYear(), lastDay = new Date(y, 11, 0);
+        const bfDate = lastDay.getDate() - ((lastDay.getDay() + 2) % 7);
+        const d = dateObj.getDate();
+        return d >= bfDate - 1 && d <= bfDate;
+      }
+
+      function daysDiff(a, b) {
+        return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
+      }
+
+      function getHolidayConfig(dateObj) {
+        const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate(), mmdd = m * 100 + d;
+
+        // 1A. Tết Nguyên Đán (đổi sớm 21 ngày -> Mùng 6) -> Hoa đào/mai vector + Pháo hoa
+        for (const ty of [y, y + 1]) {
+          const target = lunarToSolarDate(1, 1, ty);
+          const diff = daysDiff(dateObj, target);
+          if (diff <= 21 && diff >= -5) {
+            const z = getLunarZodiac(ty);
+            return {
+              mode: 'full', cls: 'holiday-tet',
+              tag: `${z.icon} Tết ${z.name} ${ty}`,
+              text: diff > 0 ? 'Chào Xuân mới — An Khang Thịnh Vượng' : 'Chúc Mừng Năm Mới — Vạn Sự Như Ý',
+              badge: `${z.icon} ${z.name}`,
+              countdownTarget: diff > 0 ? target.getTime() : null,
+              fxType: 'petals_lixi',
+              decor: 'tet',
+              petalColors: ['#f472b6', '#fb7185', '#facc15', '#fde047'],
+              fireworks: true,
+              fwColors: ['#fde047', '#ef4444', '#fb923c', '#ffffff']
+            };
+          }
+        }
+
+        // 1B. Tết Dương lịch (29/12 -> 02/01) -> Pháo hoa + Countdown
+        if (mmdd >= 1229 || mmdd <= 102) {
+          const nextY = mmdd >= 1229 ? y + 1 : y;
+          const target = new Date(`${nextY}-01-01T00:00:00`);
+          return {
+            mode: 'full', cls: 'holiday-tet',
+            tag: `🎆 Năm Mới ${nextY}`,
+            text: mmdd >= 1229 ? `Đếm ngược đón chào năm mới ${nextY}` : `Happy New Year ${nextY}`,
+            badge: `🎆 ${nextY}`,
+            countdownTarget: mmdd >= 1229 ? target.getTime() : null,
+            fxType: 'confetti',
+            fireworks: true,
+            fwColors: ['#fde047', '#38bdf8', '#f472b6', '#ffffff']
+          };
+        }
+
+        // 1C. Tết Trung Thu (15/08 Âm lịch: trước 5 ngày -> +1 ngày) -> Đèn trời + Trăng rằm
+        {
+          const target = lunarToSolarDate(15, 8, y);
+          const diff = daysDiff(dateObj, target);
+          if (diff <= 5 && diff >= -1) {
+            return {
+              mode: 'full', cls: 'holiday-midautumn',
+              tag: '🌕 Tết Trung Thu',
+              text: 'Đêm hội trăng rằm — Sum vầy & Ấm áp',
+              badge: '🏮 Trung Thu',
+              fxType: 'lanterns',
+              decor: 'moon',
+              fireworks: false
+            };
+          }
+        }
+
+        // 1D. Valentine 14/02 (11/02 -> 15/02)
+        if (mmdd >= 211 && mmdd <= 215) {
+          return {
+            mode: 'full', cls: 'holiday-flower',
+            tag: '💖 Valentine 14/02',
+            text: 'Chúc mừng Ngày Lễ Tình Nhân',
+            badge: '💖 14/02',
+            fxType: 'hearts',
+            decor: 'hearts',
+            petalColors: ['#fb7185', '#f43f5e', '#f472b6', '#fda4af'],
+            fireworks: false
+          };
+        }
+
+        // 1E. Quốc tế Phụ nữ 08/03 (05/03 -> 09/03)
+        if (mmdd >= 305 && mmdd <= 309) {
+          return {
+            mode: 'full', cls: 'holiday-flower',
+            tag: '🌷 Quốc tế Phụ nữ 08/03',
+            text: 'Tôn vinh một nửa thế giới',
+            badge: '🌷 08/03',
+            fxType: 'petals',
+            petalColors: ['#f472b6', '#e879f9', '#fda4af', '#c084fc'],
+            fireworks: false
+          };
+        }
+
+        // 1F. 30/04 & 01/05 (26/04 -> 02/05) -> Pháo hoa
+        if (mmdd >= 426 && mmdd <= 502) {
+          return {
+            mode: 'full', cls: 'holiday-national',
+            tag: '🇻🇳 Đại lễ 30/04 — 01/05',
+            text: 'Kỷ niệm Ngày Giải phóng miền Nam & Quốc tế Lao động',
+            badge: '🇻🇳 30/4',
+            fxType: 'stars',
+            decor: 'national',
+            fireworks: true,
+            fwColors: ['#ef4444', '#fde047', '#ffffff']
+          };
+        }
+
+        // 1G. Quốc khánh 02/09 (28/08 -> 03/09) -> Pháo hoa + Logo 2/9
+        if (mmdd >= 828 && mmdd <= 903) {
+          return {
+            mode: 'full', cls: 'holiday-national',
+            tag: '🇻🇳 Quốc khánh 02/09',
+            text: 'Chào mừng Quốc khánh Nước CHXHCN Việt Nam',
+            badge: '🇻🇳 Kỷ niệm 2/9',
+            fxType: 'stars',
+            decor: 'national',
+            fireworks: true,
+            fwColors: ['#ef4444', '#fde047', '#ffffff']
+          };
+        }
+
+        // 1H. Phụ nữ Việt Nam 20/10 (17/10 -> 21/10)
+        if (mmdd >= 1017 && mmdd <= 1021) {
+          return {
+            mode: 'full', cls: 'holiday-flower',
+            tag: '🪷 Phụ nữ Việt Nam 20/10',
+            text: 'Tri ân & chúc mừng Ngày Phụ nữ Việt Nam',
+            badge: '🪷 20/10',
+            fxType: 'petals',
+            petalColors: ['#f472b6', '#fb7185', '#e879f9'],
+            fireworks: false
+          };
+        }
+
+        // 1I. Halloween 31/10 (26/10 -> 01/11) -> Mạng nhện + Đốm lửa tím/cam
+        if ((mmdd >= 1026 && mmdd <= 1031) || mmdd === 1101) {
+          return {
+            mode: 'full', cls: 'holiday-halloween',
+            tag: '🎃 Halloween 31/10',
+            text: 'Đêm hội Hóa trang — Trick or Treat',
+            badge: '🎃 31/10',
+            fxType: 'bats',
+            decor: 'halloween',
+            fireworks: false
+          };
+        }
+
+        // Sinh nhật Đức Nhật: 26/12 (ngày thật) & 10/01 (ngày trên giấy)
+        if (mmdd === 1226 || mmdd === 101) {
+          return {
+            mode: 'full', cls: 'holiday-tet',
+            tag: '🎂 Happy Birthday Đức Nhật',
+            text: mmdd === 1226 ? 'Chúc mừng sinh nhật Đức Nhật (26/12)!' : 'Chúc mừng sinh nhật Đức Nhật (10/01)!',
+            badge: '🎂 Birthday',
+            fxType: 'confetti',
+            fireworks: true,
+            fwColors: ['#fde047', '#38bdf8', '#f472b6', '#34d399', '#ffffff']
+          };
+        }
+
+        // 1J. Giáng sinh - Noel (18/12 -> 26/12) -> CHỈ TUYẾT RƠI NHẸ MỊN, KHÔNG PHÁO HOA!
+        if (mmdd >= 1218 && mmdd <= 1225) {
+          return {
+            mode: 'full', cls: 'holiday-noel',
+            tag: '🎄 Giáng Sinh An Lành',
+            text: 'Merry Christmas — Mùa Đông ấm áp & an lành',
+            badge: '🎄 Noel',
+            fxType: 'snow',
+            decor: 'noel',
+            fireworks: false
+          };
+        }
+
+        // === NHÓM 2: CHIẾN DỊCH (Chỉ banner nhỏ + icon logo tinh tế) ===
+        {
+          const target = lunarToSolarDate(10, 3, y);
+          const diff = daysDiff(dateObj, target);
+          if (diff <= 2 && diff >= 0) {
+            return { mode: 'subtle', tag: '🏛️ Giỗ Tổ Hùng Vương (10/3 ÂL)', text: 'Uống nước nhớ nguồn — Hướng về Đất Tổ', badge: '🪷 10/3 ÂL', decor: 'trongdong' };
+          }
+        }
+        if (mmdd >= 226 && mmdd <= 227) return { mode: 'subtle', tag: '🩺 Ngày Thầy thuốc Việt Nam 27/02', text: 'Tri ân những chiến sĩ áo trắng', badge: '🩺 27/02' };
+        if (mmdd >= 531 && mmdd <= 601) return { mode: 'subtle', tag: '🎈 Quốc tế Thiếu nhi 01/06', text: 'Chúc các bạn nhỏ luôn vui khỏe & chăm ngoan', badge: '🎈 01/06' };
+        if (mmdd >= 627 && mmdd <= 628) return { mode: 'subtle', tag: '🏡 Ngày Gia đình Việt Nam 28/06', text: 'Gia đình sum vầy & hạnh phúc', badge: '🏡 28/06' };
+        if (mmdd >= 1012 && mmdd <= 1013) return { mode: 'subtle', tag: '💼 Ngày Doanh nhân Việt Nam 13/10', text: 'Chúc cộng đồng doanh nhân phát triển bền vững', badge: '💼 13/10' };
+        if (mmdd >= 1117 && mmdd <= 1121) return { mode: 'subtle', tag: '📚 Ngày Nhà giáo Việt Nam 20/11', text: 'Tri ân thầy cô Trường TH&THCS Phúc Đồng', badge: '📚 20/11' };
+        if (isBlackFridayWindow(dateObj)) return { mode: 'subtle', tag: '⚡ Black Friday', text: 'Sự kiện cuối tháng 11', badge: '🏷️ Black Friday' };
+        if (mmdd === 1111 || mmdd === 1212) {
+          const lbl = mmdd === 1111 ? '11/11' : '12/12';
+          return { mode: 'subtle', tag: `⚡ Ngày đôi ${lbl}`, text: `Sự kiện đặc biệt ${lbl}`, badge: `⚡ ${lbl}` };
+        }
+
+        return null;
+      }
+
+      // === ENGINE HIỆU ỨNG VECTOR CANVAS (Tuyết / Cánh hoa / Đèn trời / Đốm ma mị / Pháo hoa) ===
+      let animRunning = false;
+      let activeCfg = null;
+      let drops = [];
+      let rockets = [];
+      let sparks = [];
+      let lastLaunch = 0;
+
+      function resizeFw() {
+        if (!fwCanvas) return;
+        fwCanvas.width = window.innerWidth;
+        fwCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeFw);
+      resizeFw();
+
+      function initDrops(cfg) {
+        drops = [];
+        if (!cfg || !cfg.fxType || !fwCanvas) return;
+        const count = cfg.fxType === 'snow' ? 110 : cfg.fxType === 'lanterns' ? 22 : 52;
+        for (let i = 0; i < count; i++) {
+          drops.push({
+            x: Math.random() * fwCanvas.width,
+            y: Math.random() * fwCanvas.height,
+            r: cfg.fxType === 'snow' ? 2.4 + Math.random() * 4.4 : 4.8 + Math.random() * 5.0,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: cfg.fxType === 'lanterns' ? -(0.45 + Math.random() * 0.55) : cfg.fxType === 'snow' ? (0.7 + Math.random() * 1.3) : (0.8 + Math.random() * 1.1),
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.03,
+            phase: Math.random() * Math.PI * 2,
+            color: (cfg.petalColors || ['#fbbf24', '#f97316', '#ffffff'])[i % (cfg.petalColors ? cfg.petalColors.length : 3)],
+            alpha: 0.45 + Math.random() * 0.45
+          });
+        }
+      }
+
+      function loopCanvas(ts) {
+        if (!animRunning || !fwCtx || !fwCanvas || (typeof isFxActive === 'function' && !isFxActive())) {
+          if (fwCtx && fwCanvas) fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+          if (animRunning) requestAnimationFrame(loopCanvas);
+          return;
+        }
+
+        if (activeCfg && activeCfg.fireworks) {
+          fwCtx.globalCompositeOperation = 'destination-out';
+          fwCtx.fillStyle = 'rgba(0,0,0,0.2)';
+          fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+          fwCtx.globalCompositeOperation = 'source-over';
+        } else {
+          fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        }
+
+        const fx = activeCfg ? activeCfg.fxType : null;
+        for (let i = 0; i < drops.length; i++) {
+          const d = drops[i];
+          d.phase += 0.02;
+          d.x += d.vx + Math.sin(d.phase) * 0.35;
+          d.y += d.vy;
+          d.rot += d.vRot;
+
+          if (d.vy > 0 && d.y > fwCanvas.height + 20) { d.y = -20; d.x = Math.random() * fwCanvas.width; }
+          if (d.vy < 0 && d.y < -30) { d.y = fwCanvas.height + 20; d.x = Math.random() * fwCanvas.width; }
+          if (d.x < -20) d.x = fwCanvas.width + 20;
+          if (d.x > fwCanvas.width + 20) d.x = -20;
+
+          fwCtx.save();
+          fwCtx.globalAlpha = d.alpha;
+          if (fx === 'snow') {
+            if (i % 4 === 0) {
+              // Bông tuyết tinh thể 6 nhánh có nhánh phụ
+              fwCtx.translate(d.x, d.y);
+              fwCtx.rotate(d.rot);
+              fwCtx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+              fwCtx.lineWidth = 1.15;
+              fwCtx.lineCap = 'round';
+              const s = d.r * 1.45;
+              for (let a = 0; a < 6; a++) {
+                fwCtx.rotate(Math.PI / 3);
+                fwCtx.beginPath();
+                fwCtx.moveTo(0, 0);
+                fwCtx.lineTo(0, -s);
+                fwCtx.moveTo(0, -s * 0.58);
+                fwCtx.lineTo(-s * 0.28, -s * 0.8);
+                fwCtx.moveTo(0, -s * 0.58);
+                fwCtx.lineTo(s * 0.28, -s * 0.8);
+                fwCtx.stroke();
+              }
+            } else {
+              const grad = fwCtx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+              grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+              grad.addColorStop(0.55, 'rgba(224, 242, 254, 0.55)');
+              grad.addColorStop(1, 'rgba(224, 242, 254, 0)');
+              fwCtx.fillStyle = grad;
+              fwCtx.beginPath();
+              fwCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+              fwCtx.fill();
+            }
+          } else if (fx === 'petals' || fx === 'petals_lixi') {
+            fwCtx.translate(d.x, d.y);
+            fwCtx.rotate(d.rot);
+            if (fx === 'petals_lixi' && i % 7 === 0) {
+              fwCtx.fillStyle = '#dc2626';
+              fwCtx.strokeStyle = '#fde047';
+              fwCtx.lineWidth = 1.2;
+              fwCtx.beginPath();
+              fwCtx.roundRect ? fwCtx.roundRect(-6.5, -9, 13, 18, 2.5) : fwCtx.rect(-6.5, -9, 13, 18);
+              fwCtx.fill();
+              fwCtx.stroke();
+              fwCtx.fillStyle = '#fde047';
+              fwCtx.beginPath(); fwCtx.arc(0, -1, 2.5, 0, Math.PI * 2); fwCtx.fill();
+            } else if (i % 3 === 0) {
+              // Bông hoa 5 cánh đào / mai có nhị vàng
+              fwCtx.fillStyle = d.color;
+              const pr = d.r * 0.62;
+              for (let p = 0; p < 5; p++) {
+                fwCtx.rotate((Math.PI * 2) / 5);
+                fwCtx.beginPath();
+                fwCtx.ellipse(0, -pr * 1.1, pr * 0.55, pr * 0.85, 0, 0, Math.PI * 2);
+                fwCtx.fill();
+              }
+              fwCtx.fillStyle = '#fef08a';
+              fwCtx.beginPath(); fwCtx.arc(0, 0, pr * 0.38, 0, Math.PI * 2); fwCtx.fill();
+            } else {
+              fwCtx.scale(Math.cos(d.phase) * 0.4 + 0.6, 1);
+              fwCtx.fillStyle = d.color;
+              fwCtx.beginPath();
+              fwCtx.ellipse(0, 0, d.r * 1.05, d.r * 0.52, 0, 0, Math.PI * 2);
+              fwCtx.fill();
+            }
+          } else if (fx === 'hearts') {
+            fwCtx.translate(d.x, d.y);
+            fwCtx.rotate(Math.sin(d.phase) * 0.25);
+            fwCtx.fillStyle = d.color;
+            fwCtx.shadowColor = d.color;
+            fwCtx.shadowBlur = 8;
+            const s = d.r * 0.85;
+            fwCtx.beginPath();
+            fwCtx.moveTo(0, s * 0.6);
+            fwCtx.bezierCurveTo(-s * 1.2, -s * 0.4, -s * 0.6, -s * 1.3, 0, -s * 0.5);
+            fwCtx.bezierCurveTo(s * 0.6, -s * 1.3, s * 1.2, -s * 0.4, 0, s * 0.6);
+            fwCtx.fill();
+          } else if (fx === 'stars') {
+            fwCtx.translate(d.x, d.y);
+            fwCtx.rotate(d.rot);
+            const col = i % 2 === 0 ? '#facc15' : '#ef4444';
+            fwCtx.fillStyle = col;
+            fwCtx.shadowColor = col;
+            fwCtx.shadowBlur = 8;
+            fwCtx.beginPath();
+            for (let p = 0; p < 5; p++) {
+              const ang = (p * 4 * Math.PI) / 5 - Math.PI / 2;
+              const rx = Math.cos(ang) * d.r * 1.1, ry = Math.sin(ang) * d.r * 1.1;
+              p === 0 ? fwCtx.moveTo(rx, ry) : fwCtx.lineTo(rx, ry);
+            }
+            fwCtx.closePath(); fwCtx.fill();
+          } else if (fx === 'bats') {
+            if (i % 4 === 0) {
+              fwCtx.translate(d.x, d.y);
+              const flap = Math.sin(d.phase * 4.5) * 4.5;
+              fwCtx.fillStyle = '#c084fc';
+              fwCtx.shadowColor = '#a855f7';
+              fwCtx.shadowBlur = 8;
+              fwCtx.beginPath();
+              fwCtx.moveTo(0, 0);
+              fwCtx.quadraticCurveTo(-8, -6 + flap, -15, 1);
+              fwCtx.quadraticCurveTo(-6, 3, 0, 4);
+              fwCtx.quadraticCurveTo(6, 3, 15, 1);
+              fwCtx.quadraticCurveTo(8, -6 + flap, 0, 0);
+              fwCtx.fill();
+            } else {
+              const col = i % 2 === 0 ? '#fb923c' : '#c084fc';
+              fwCtx.shadowColor = col;
+              fwCtx.shadowBlur = 12;
+              fwCtx.fillStyle = col;
+              fwCtx.beginPath();
+              fwCtx.arc(d.x, d.y, d.r * 0.52, 0, Math.PI * 2);
+              fwCtx.fill();
+            }
+          } else if (fx === 'lanterns') {
+            fwCtx.shadowColor = '#f59e0b';
+            fwCtx.shadowBlur = 18;
+            const lg = fwCtx.createLinearGradient(d.x, d.y - 9, d.x, d.y + 9);
+            lg.addColorStop(0, '#f97316');
+            lg.addColorStop(1, '#fde047');
+            fwCtx.fillStyle = lg;
+            fwCtx.beginPath();
+            fwCtx.roundRect ? fwCtx.roundRect(d.x - 6.5, d.y - 9, 13, 17, 4) : fwCtx.rect(d.x - 6.5, d.y - 9, 13, 17);
+            fwCtx.fill();
+            fwCtx.fillStyle = '#ffffff';
+            fwCtx.beginPath();
+            fwCtx.arc(d.x, d.y + 5, 2.3, 0, Math.PI * 2);
+            fwCtx.fill();
+          } else if (fx === 'confetti') {
+            fwCtx.translate(d.x, d.y);
+            fwCtx.rotate(d.rot);
+            fwCtx.fillStyle = (activeCfg.fwColors || ['#fde047', '#ef4444'])[i % 3];
+            fwCtx.fillRect(-3.5, -1.5, 7, 3);
+          }
+          fwCtx.restore();
+        }
+
+        if (activeCfg && activeCfg.fireworks) {
+          const fwPalette = activeCfg.fwColors || ['#fde047', '#ef4444', '#ffffff'];
+          fwCtx.globalCompositeOperation = 'lighter';
+          if (ts - lastLaunch > 1300) {
+            lastLaunch = ts;
+            const x = (0.1 + Math.random() * 0.8) * fwCanvas.width;
+            rockets.push({
+              x, y: fwCanvas.height + 10, px: x, py: fwCanvas.height + 10,
+              vx: (Math.random() - 0.5) * 1.0, vy: -(8.5 + Math.random() * 2.8),
+              targetY: (0.12 + Math.random() * 0.32) * fwCanvas.height,
+              color: fwPalette[Math.floor(Math.random() * fwPalette.length)]
+            });
+          }
+          for (let i = rockets.length - 1; i >= 0; i--) {
+            const r = rockets[i];
+            r.px = r.x; r.py = r.y; r.x += r.vx; r.y += r.vy; r.vy += 0.075;
+            fwCtx.globalAlpha = 0.9; fwCtx.strokeStyle = r.color; fwCtx.lineWidth = 2;
+            fwCtx.beginPath(); fwCtx.moveTo(r.px, r.py); fwCtx.lineTo(r.x, r.y); fwCtx.stroke();
+            if (r.y <= r.targetY || r.vy >= -0.4) {
+              for (let k = 0; k < 34; k++) {
+                const a = (Math.PI * 2 * k) / 34 + (Math.random() - 0.5) * 0.14;
+                const sp = 1.8 + Math.random() * 3.0;
+                sparks.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, alpha: 1, decay: 0.013 + Math.random() * 0.008, color: k % 4 === 0 ? '#ffffff' : r.color });
+              }
+              rockets.splice(i, 1);
+            }
+          }
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.px = s.x; s.py = s.y; s.x += s.vx; s.y += s.vy; s.vy += 0.04; s.vx *= 0.98; s.alpha -= s.decay;
+            if (s.alpha <= 0) { sparks.splice(i, 1); continue; }
+            fwCtx.globalAlpha = s.alpha; fwCtx.strokeStyle = s.color; fwCtx.lineWidth = 1.7;
+            fwCtx.beginPath(); fwCtx.moveTo(s.px, s.py); fwCtx.lineTo(s.x, s.y); fwCtx.stroke();
+          }
+          fwCtx.globalAlpha = 1;
+          fwCtx.globalCompositeOperation = 'source-over';
+        }
+
+        requestAnimationFrame(loopCanvas);
+      }
+
+      function renderCornerDecor(type) {
+        if (!cornerDecor) return;
+        cornerDecor.innerHTML = '';
+        if (type === 'noel') {
+          let lights = '';
+          const cols = ['#ef4444', '#fde047', '#22c55e', '#38bdf8', '#fb923c'];
+          for (let i = 0; i < 24; i++) {
+            const x = 25 + i * 50;
+            const y = 16 + Math.sin(i * 0.9) * 8;
+            const c = cols[i % cols.length];
+            lights += `<circle cx="${x}" cy="${y}" r="8" fill="${c}" opacity="0.34"/>` +
+                      `<circle cx="${x}" cy="${y}" r="4.2" fill="${c}" class="h-twinkle" style="animation-delay:${(i * 0.18).toFixed(2)}s;"/>`;
+            if (i % 4 === 1) {
+              lights += `<line x1="${x}" y1="${y+4}" x2="${x}" y2="${y+18}" stroke="#fde047" stroke-width="1.4"/>` +
+                        `<circle cx="${x}" cy="${y+23}" r="7" fill="${i % 8 === 1 ? '#dc2626' : '#facc15'}" stroke="#fef08a" stroke-width="1.2"/>`;
+            }
+          }
+          cornerDecor.innerHTML = `
+            <svg viewBox="0 0 1200 54" preserveAspectRatio="none" style="position:absolute;top:0;left:0;width:100%;height:52px;opacity:0.95;">
+              <path d="M0,10 Q150,30 300,12 T600,14 T900,12 T1200,14" stroke="#14532d" stroke-width="6" fill="none"/>
+              <path d="M0,14 Q150,34 300,16 T600,18 T900,16 T1200,18" stroke="#166534" stroke-width="2.5" fill="none"/>
+              ${lights}
+            </svg>
+            <svg viewBox="0 0 1200 70" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:48px;opacity:0.22;">
+              <path d="M0,70 L0,44 Q180,12 380,38 T780,34 T1200,42 L1200,70 Z" fill="rgba(224,242,254,0.85)"/>
+              <path d="M0,70 L0,52 Q260,24 560,46 T1000,36 L1200,50 L1200,70 Z" fill="rgba(255,255,255,0.92)"/>
+            </svg>`;
+        } else if (type === 'tet') {
+          cornerDecor.innerHTML = `
+            <svg width="240" height="210" viewBox="0 0 240 210" style="position:absolute;top:0;left:0;opacity:0.92;">
+              <path d="M-10,22 Q65,42 155,14 M48,34 Q95,88 150,115 M90,30 Q135,55 182,48" stroke="#78350f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              <g fill="#f472b6"><circle cx="48" cy="26" r="10"/><circle cx="96" cy="24" r="9"/><circle cx="148" cy="16" r="8"/><circle cx="88" cy="72" r="10"/><circle cx="136" cy="108" r="9"/><circle cx="176" cy="48" r="8"/></g>
+              <g fill="#fb7185"><circle cx="68" cy="44" r="6"/><circle cx="122" cy="34" r="6"/><circle cx="114" cy="86" r="7"/></g>
+              <g fill="#fde047"><circle cx="48" cy="26" r="3"/><circle cx="96" cy="24" r="2.8"/><circle cx="88" cy="72" r="3"/><circle cx="136" cy="108" r="2.8"/></g>
+            </svg>
+            <svg width="220" height="200" viewBox="0 0 220 200" style="position:absolute;top:0;right:0;opacity:0.92;">
+              <path d="M230,20 Q160,40 85,18 M175,32 Q135,78 95,96" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <g fill="#facc15"><circle cx="168" cy="26" r="9"/><circle cx="126" cy="24" r="8"/><circle cx="90" cy="18" r="7"/><circle cx="136" cy="72" r="9"/><circle cx="100" cy="94" r="8"/></g>
+              <g fill="#b45309"><circle cx="168" cy="26" r="2.5"/><circle cx="126" cy="24" r="2.5"/><circle cx="136" cy="72" r="2.5"/></g>
+              <g class="h-sway" style="transform-origin:182px 0px;">
+                <line x1="182" y1="0" x2="182" y2="34" stroke="#fde047" stroke-width="2.2"/>
+                <rect x="160" y="34" width="44" height="52" rx="18" fill="#dc2626" stroke="#fde047" stroke-width="2.5"/>
+                <line x1="182" y1="86" x2="182" y2="118" stroke="#fde047" stroke-width="2.5"/>
+              </g>
+            </svg>`;
+        } else if (type === 'halloween') {
+          cornerDecor.innerHTML = `
+            <svg width="210" height="210" viewBox="0 0 160 160" style="position:absolute;top:0;right:0;opacity:0.55;">
+              <path d="M160,0 L0,0 M160,0 L20,60 M160,0 L55,105 M160,0 L105,140 M160,0 L160,160" stroke="#c084fc" stroke-width="1.4" fill="none"/>
+              <path d="M130,0 Q135,28 160,30 M95,0 Q105,55 160,65 M55,0 Q75,85 160,105 M15,0 Q45,115 160,145" stroke="#fb923c" stroke-width="1.2" fill="none"/>
+              <line x1="48" y1="0" x2="48" y2="85" stroke="#e9d5ff" stroke-width="1"/>
+              <circle cx="48" cy="92" r="7" fill="#0f0518" stroke="#fb923c" stroke-width="1.6"/>
+            </svg>
+            <svg width="170" height="170" viewBox="0 0 160 160" style="position:absolute;top:0;left:0;transform:scaleX(-1);opacity:0.4;">
+              <path d="M160,0 L0,0 M160,0 L20,60 M160,0 L55,105 M160,0 L105,140 M160,0 L160,160" stroke="#fb923c" stroke-width="1.3" fill="none"/>
+              <path d="M130,0 Q135,28 160,30 M95,0 Q105,55 160,65 M55,0 Q75,85 160,105" stroke="#c084fc" stroke-width="1.1" fill="none"/>
+            </svg>`;
+        } else if (type === 'moon') {
+          cornerDecor.innerHTML = `
+            <div style="position:absolute;top:56px;right:32px;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #fef9c3, #f59e0b);box-shadow:0 0 65px rgba(251,191,36,0.75);opacity:0.65;"></div>
+            <svg width="96" height="150" viewBox="0 0 96 150" class="h-sway" style="position:absolute;top:0;left:22px;opacity:0.92;">
+              <line x1="48" y1="0" x2="48" y2="28" stroke="#fde047" stroke-width="2.2"/>
+              <polygon points="48,28 57,50 80,50 61,64 68,86 48,73 28,86 35,64 16,50 39,50" fill="#ef4444" stroke="#fde047" stroke-width="2.2"/>
+              <line x1="48" y1="73" x2="48" y2="112" stroke="#fde047" stroke-width="2"/>
+            </svg>`;
+        } else if (type === 'national') {
+          let flags = '';
+          for (let i = 0; i < 16; i++) {
+            const x = i * 75;
+            flags += `<polygon points="${x+10},8 ${x+42},34 ${x+70},8" fill="${i % 2 === 0 ? '#da251d' : '#facc15'}" opacity="0.82"/>`;
+          }
+          cornerDecor.innerHTML = `
+            <svg viewBox="0 0 1200 44" preserveAspectRatio="none" style="position:absolute;top:0;left:0;width:100%;height:40px;opacity:0.9;">
+              <line x1="0" y1="8" x2="1200" y2="8" stroke="#facc15" stroke-width="2"/>
+              ${flags}
+            </svg>`;
+        } else if (type === 'hearts') {
+          cornerDecor.innerHTML = `
+            <svg width="160" height="160" viewBox="0 0 160 160" style="position:absolute;top:0;right:0;opacity:0.32;">
+              <path d="M110,45 C110,32 90,32 90,45 C90,58 110,72 110,72 C110,72 130,58 130,45 C130,32 110,32 110,45 Z" fill="#f472b6"/>
+              <path d="M62,28 C62,20 50,20 50,28 C50,36 62,45 62,45 C62,45 74,36 74,28 C74,20 62,20 62,28 Z" fill="#fb7185"/>
+            </svg>`;
+        } else if (type === 'trongdong') {
+          cornerDecor.innerHTML = `
+            <svg width="180" height="180" viewBox="0 0 180 180" style="position:absolute;top:0;right:0;opacity:0.18;">
+              <circle cx="180" cy="0" r="60" stroke="#eab308" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+              <circle cx="180" cy="0" r="95" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="10 6" fill="none"/>
+            </svg>`;
+        }
+      }
+
+      function updateCountdown(targetMs) {
+        if (!hbCountdown) return;
+        const diff = targetMs - Date.now();
+        if (diff <= 0) { hbCountdown.textContent = '🎉 Đã đến giờ thiêng!'; return; }
+        const days = Math.floor(diff / 86400000), hrs = Math.floor((diff % 86400000) / 3600000), mins = Math.floor((diff % 3600000) / 60000), secs = Math.floor((diff % 60000) / 1000);
+        hbCountdown.textContent = `⏳ Còn ${days} ngày ${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+      }
+
+      function activateHoliday(cfg) {
+        document.body.classList.remove(...themeClasses);
+        if (cornerDecor) cornerDecor.innerHTML = '';
+        if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+        if (bannerEl) bannerEl.hidden = true;
+        if (navBadge) { navBadge.hidden = true; navBadge.textContent = ''; }
+        animRunning = false;
+        activeCfg = cfg;
+        rockets = []; sparks = []; drops = [];
+        if (fwCtx && fwCanvas) fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        if (!cfg) return;
+
+        if (cfg.mode === 'full' && cfg.cls) document.body.classList.add(cfg.cls);
+        if (navBadge && cfg.badge) { navBadge.textContent = cfg.badge; navBadge.hidden = false; }
+
+        if (bannerEl && !bannerDismissed) {
+          if (hbTag) hbTag.textContent = cfg.tag || '';
+          if (hbText) hbText.textContent = cfg.text || '';
+          if (hbCountdown) {
+            if (cfg.countdownTarget) {
+              hbCountdown.hidden = false;
+              updateCountdown(cfg.countdownTarget);
+              countdownTimer = setInterval(() => updateCountdown(cfg.countdownTarget), 1000);
+            } else {
+              hbCountdown.hidden = true;
+            }
+          }
+          bannerEl.hidden = false;
+        }
+
+        if (cfg.decor) renderCornerDecor(cfg.decor);
+        if (cfg.fxType || cfg.fireworks) {
+          initDrops(cfg);
+          animRunning = true;
+          requestAnimationFrame(loopCanvas);
+        }
+      }
+
+      activateHoliday(getHolidayConfig(new Date()));
+
+      window.testHoliday = function (dateStr) {
+        bannerDismissed = false;
+        activateHoliday(dateStr ? getHolidayConfig(new Date(dateStr + 'T12:00:00')) : getHolidayConfig(new Date()));
+      };
+    })();
+  </script>
+
+  <style>
+    #cookie-consent-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      max-width: 410px;
+      z-index: 90;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(14px);
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    #cookie-consent-bar[hidden] { display: none !important; }
+    #cookie-consent-bar .cc-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    #cookie-consent-bar .cc-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    #cookie-consent-bar .cc-accept {
+      background: var(--primary);
+      color: #0b1120;
+      border-color: var(--primary);
+    }
+    #cookie-consent-bar .cc-reject {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    #privacy-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #privacy-modal[hidden] { display: none !important; }
+    #privacy-modal .pm-card {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    #privacy-modal h3 { margin-bottom: 10px; color: var(--primary); }
+    #privacy-modal ul { padding-left: 18px; margin: 8px 0 14px; }
+    #privacy-modal li { margin-bottom: 6px; }
+  </style>
+
+  <div id="cookie-consent-bar" hidden role="dialog" aria-label="Tùy chọn Cookie">
+    <div><strong>🍪 Quyền riêng tư (Luật 91/2025/QH15):</strong> Trang web có dùng Google Analytics để đếm lượt xem ẩn danh. Bạn có đồng ý bật cookie thống kê này không?</div>
+    <div class="cc-actions">
+      <button type="button" class="cc-btn cc-accept" id="cc-accept-btn">Đồng ý thống kê</button>
+      <button type="button" class="cc-btn cc-reject" id="cc-reject-btn">Từ chối</button>
+      <button type="button" class="cc-btn cc-reject" onclick="openPrivacyModal()">Xem chi tiết</button>
+    </div>
+  </div>
+
+  <div id="privacy-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="pm-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <h3 id="pm-title" style="margin:0;">🛡️ Chính sách Bảo mật &amp; Thông tin Vận hành</h3>
+        <button type="button" onclick="closePrivacyModal()" style="background:var(--surface-alt);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:4px 12px;cursor:pointer;font-weight:700;">Đóng</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+      <p><strong>1. Chủ thể vận hành &amp; Liên hệ:</strong> Hệ thống trang thông tin học tập phi thương mại (<code>ducnhat113.github.io/trang-ca-nhan/</code> và <code>ducnhat113.github.io/du-an-rau-cai-7c/</code>) do <strong>Nguyễn Đức Nhật</strong> (Học sinh lớp 7C, Trường TH&amp;THCS Phúc Đồng, Xã Hương Bình, Tỉnh Hà Tĩnh) quản lý nội dung. Kênh liên hệ trực tiếp: Hộp thư Formspree trên trang hoặc Facebook cá nhân.</p>
+      <p style="margin-top:8px;"><strong>2. Loại hình &amp; Bản quyền (Nghị định 147/2024/NĐ-CP):</strong> Đây là trang thông tin cá nhân giới thiệu học tập, không bán hàng/TMĐT, không mở bình luận hay tài khoản mạng xã hội. Hình ảnh và nội dung thuộc dự án học tập cá nhân/nhóm lớp 7C.</p>
+      <p style="margin-top:8px;"><strong>3. Bảo vệ dữ liệu cá nhân (Luật số 91/2025/QH15):</strong></p>
+      <ul>
+        <li><strong>Đồng ý chủ động:</strong> Cookie thống kê (Google Tag) và hộp gửi lời nhắn chỉ hoạt động khi bạn tự bấm đồng ý (không tích sẵn).</li>
+        <li><strong>Không mua bán dữ liệu:</strong> Thông tin bạn gửi chỉ dùng để phản hồi lời chào/học tập, tuyệt đối không bán hoặc chia sẻ cho bên thứ ba.</li>
+        <li><strong>Quyền của bạn:</strong> Bạn có thể rút lại đồng ý cookie bất cứ lúc nào (bấm <em>Cài đặt Cookie</em> ở cuối trang) hoặc gửi tin nhắn yêu cầu xem, sửa, xóa dữ liệu đã gửi.</li>
+      </ul>
+      <p><strong>4. An toàn kỹ thuật:</strong> Trang chạy qua kết nối mã hóa <strong>HTTPS</strong> trên GitHub Pages và tài khoản quản trị được bảo vệ bằng xác thực hai bước (2FA).</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const bar = document.getElementById('cookie-consent-bar');
+      const acceptBtn = document.getElementById('cc-accept-btn');
+      const rejectBtn = document.getElementById('cc-reject-btn');
+      const modal = document.getElementById('privacy-modal');
+
+      function checkConsent() {
+        try {
+          const val = localStorage.getItem('ndn_cookie_consent');
+          if (!val && bar) bar.hidden = false;
+        } catch (e) {
+          if (bar) bar.hidden = false;
+        }
+      }
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', () => {
+          try { localStorage.setItem('ndn_cookie_consent', 'granted'); } catch (e) {}
+          if (typeof gtag === 'function') gtag('consent', 'update', { 'analytics_storage': 'granted' });
+          if (bar) bar.hidden = true;
+        });
+      }
+      if (rejectBtn) {
+        rejectBtn.addEventListener('click', () => {
+          try { localStorage.setItem('ndn_cookie_consent', 'denied'); } catch (e) {}
+          if (typeof gtag === 'function') gtag('consent', 'update', { 'analytics_storage': 'denied' });
+          if (bar) bar.hidden = true;
+        });
+      }
+      window.openPrivacyModal = function () { if (modal) modal.hidden = false; };
+      window.closePrivacyModal = function () { if (modal) modal.hidden = true; };
+      window.resetCookieConsent = function () {
+        try { localStorage.removeItem('ndn_cookie_consent'); } catch (e) {}
+        if (typeof gtag === 'function') gtag('consent', 'update', { 'analytics_storage': 'denied' });
+        if (bar) bar.hidden = false;
+      };
+      if (modal) {
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+      }
+      (function(){var done=false;function triggerConsent(){if(done)return;done=true;window.removeEventListener('scroll',triggerConsent);window.removeEventListener('pointerdown',triggerConsent);window.removeEventListener('keydown',triggerConsent);checkConsent();}window.addEventListener('scroll',triggerConsent,{passive:true,once:true});window.addEventListener('pointerdown',triggerConsent,{passive:true,once:true});window.addEventListener('keydown',triggerConsent,{once:true});})();
+    })();
+  </script>
+</body>
+</html>
